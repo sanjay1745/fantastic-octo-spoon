@@ -1,5 +1,6 @@
 import { formatAddressLines, formatHours, primaryLocation as loc } from './locations'
 import { getClub } from './coaching'
+import { seasonalPass } from './season'
 import { site } from './site'
 
 /** FAQs. Answers pull prices/hours/address from data so they never drift out of sync. */
@@ -15,6 +16,11 @@ const plan = (id: string) => {
   const p = [...loc.plans, ...loc.passes].find((x) => x.id === id)
   if (!p) throw new Error(`Unknown plan ${id}`)
   return p
+}
+/** "currently $79 (normally $110)" while a seasonal price is on, otherwise the regular price */
+const punchCardPrice = () => {
+  const { price, wasPrice } = seasonalPass(plan('punch-card'))
+  return wasPrice === undefined ? `$${price}` : `currently $${price} (normally $${wasPrice})`
 }
 const hours = loc.hours.map((h) => `${h.label}: ${formatHours(h)}`).join(' · ')
 const [street, cityLine] = formatAddressLines(loc)
@@ -41,7 +47,7 @@ export const faqs: Faq[] = [
   {
     id: 'day-pass',
     q: 'Do you offer day passes?',
-    a: `Yes. Day passes are $${plan('day-pass').price} and available in person at the front desk any time we're open. Coming in more often? The 10-visit punch card is $${plan('punch-card').price}, never expires, and can be bought online or at the front desk.`,
+    a: `Yes. Day passes are $${plan('day-pass').price} and available in person at the front desk any time we're open. Coming in more often? The 10-visit punch card is ${punchCardPrice()}. It never expires and can be bought online or at the front desk.`,
     tags: ['home', 'memberships'],
   },
   {
