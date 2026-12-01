@@ -100,7 +100,7 @@
 .actions { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
 .actions > a { width: 100%; }
 
-.fine { font-size: 0.75rem; color: var(--color-text-dim); text-align: center; }
+.fine { font-size: 0.75rem; color: var(--color-text-muted); text-align: center; }
 
 @media (prefers-reduced-motion: no-preference) {
   .dialog[open] { animation: popIn 420ms var(--ease-out); }

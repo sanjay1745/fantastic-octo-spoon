@@ -13,7 +13,7 @@ import Results from '../sections/Results'
 import Statement from '../sections/Statement'
 import Visit from '../sections/Visit'
 
-/** "Black Friday." → "Black <silver>Friday.</silver>" */
+/** "Holiday sale." → "Holiday <silver>sale.</silver>" */
 function accentLast(title: string) {
   const i = title.lastIndexOf(' ')
   if (i < 0) return <span className={heroStyles.accent}>{title}</span>
@@ -36,7 +36,7 @@ function HomeHero() {
       lead={hero.lead}
       actions={
         <>
-          <Button href={hero.primary.href} variant={season.id === 'black-friday' ? 'primary' : 'light'} size="lg" arrow>
+          <Button href={hero.primary.href} variant={season.promo ? 'primary' : 'light'} size="lg" arrow>
             {hero.primary.label}
           </Button>
           <Button href={hero.secondary.href} variant="ghost" size="lg">

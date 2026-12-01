@@ -75,7 +75,8 @@ Marketing site for **Stoik Gym**, a premium boutique gym in Roseville, CA. Stati
   - Student / first responder: $79/mo, month-to-month. Status is verified at sign-up or on the first visit.
   - Card order: Full Access, Family Full Access, Month-to-Month, Student & First Responder.
   - Enrollment fee: $69 on every membership (`enrollmentFee`).
-  - Black Friday 2026 promo (`season.ts` → `promo`): $0 enrollment on every membership; Full Access is the only plan with a first-month deal, $50 for month one, then $109/mo. The 10-visit punch card is $79 (normally $110) via `passPrices`; `seasonalPass()` applies it everywhere a pass price shows. End date not yet confirmed.
+  - Holiday sale, through December 31, 2026 (`season.ts` → `promo`): $0 enrollment on every membership; Full Access is the only plan with a first-month deal, $50 for month one, then $109/mo. The same membership offer ran for Black Friday 2026 (ended). On January 1, set `activeSeason` to null.
+  - The $79 punch card was Black Friday only (`passPrices`; `seasonalPass()` applies it everywhere a pass price shows). It is back to $110.
   - Day pass: $25, sold in person at the club only (no online purchase).
   - 10-visit punch card: $110 for 10 gym visits, never expires. Sold online (Peak Payment link in data) or at the club. Position it as the better-value alternative to day passes.
 - Coaching (PT and online): **no prices on the site.** Pricing is given at a consultation, so coaching CTAs are "Book a consultation".

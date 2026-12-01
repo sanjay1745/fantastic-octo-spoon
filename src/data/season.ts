@@ -1,7 +1,7 @@
 /**
  * Seasonal theme. One switch: set `activeSeason` and push.
  *   'black-friday' → Black Friday promo strip, hero and plan badge
- *   'holiday'      → gift-giving strip, hero and gift section
+ *   'holiday'      → holiday sale: the same membership promo, with the punch card at its regular price
  *   null           → the everyday site (no seasonal styling at all)
  *
  * The site is static, so the season changes when this file changes and the site redeploys,
@@ -13,7 +13,8 @@ import { site } from './site'
 
 export type SeasonId = 'black-friday' | 'holiday'
 
-export const activeSeason: SeasonId | null = 'black-friday'
+/** The holiday sale runs through December 31, 2026: set this to null and redeploy on January 1. */
+export const activeSeason: SeasonId | null = 'holiday'
 
 export interface SeasonCta {
   href: string
@@ -53,35 +54,42 @@ export interface Season {
 
 const fullAccess = primaryLocation.plans.find((p) => p.featured)!
 const punchCard = primaryLocation.passes.find((p) => p.id === 'punch-card')!
-/** Black Friday: $0 enrollment on every membership, $50 for the first month of Full Access, and the punch card for $79. */
-const bf = { enrollment: 0, firstMonth: 50, punchCard: 79 }
+/** Membership offer (Black Friday and the holiday sale): $0 enrollment on every plan, $50 for the first month of Full Access. */
+const offer = { enrollment: 0, firstMonth: 50 }
+const membershipPromo = { enrollment: offer.enrollment, firstMonth: { planId: fullAccess.id, price: offer.firstMonth } }
+const membershipOffers = [
+  { lead: `$${offer.enrollment} enrollment`, detail: `On every membership. Normally $${enrollmentFee}.` },
+  { lead: `$${offer.firstMonth} first month`, detail: `On Full Access, then $${fullAccess.price}/mo. Recovery room included.` },
+]
+const offerLead = `$${offer.enrollment} enrollment on every membership (normally $${enrollmentFee}). Start Full Access for $${offer.firstMonth} your first month, then $${fullAccess.price}/mo.`
+/** Black Friday only */
+const bfPunchCard = 79
+const holidayEnds = 'December 31'
 
 const seasons: Record<SeasonId, Season> = {
   'black-friday': {
     id: 'black-friday',
     strip: {
-      // TODO(owner): add the end date once confirmed, e.g. "Ends Monday."
-      text: `Black Friday: $${bf.enrollment} enrollment on every membership, and $${bf.firstMonth} for your first month of Full Access.`,
-      short: `Black Friday: $${bf.enrollment} enrollment + $${bf.firstMonth} first month`,
+      text: `Black Friday: $${offer.enrollment} enrollment on every membership, and $${offer.firstMonth} for your first month of Full Access.`,
+      short: `Black Friday: $${offer.enrollment} enrollment + $${offer.firstMonth} first month`,
       cta: { href: primaryLocation.joinUrl, label: 'Join Now' },
     },
     hero: {
       eyebrow: 'Black Friday',
       title: 'Black Friday.',
-      lead: `$${bf.enrollment} enrollment on every membership (normally $${enrollmentFee}). Start Full Access for $${bf.firstMonth} your first month, then $${fullAccess.price}/mo.`,
+      lead: offerLead,
       primary: { href: primaryLocation.joinUrl, label: 'Join Now' },
       secondary: { href: '/memberships', label: 'View memberships' },
     },
     planBadge: 'Black Friday',
-    promo: { enrollment: bf.enrollment, firstMonth: { planId: fullAccess.id, price: bf.firstMonth } },
-    passPrices: { [punchCard.id]: bf.punchCard },
+    promo: membershipPromo,
+    passPrices: { [punchCard.id]: bfPunchCard },
     popup: {
       eyebrow: 'Black Friday',
       title: 'Start for less.',
       offers: [
-        { lead: `$${bf.enrollment} enrollment`, detail: `On every membership. Normally $${enrollmentFee}.` },
-        { lead: `$${bf.firstMonth} first month`, detail: `On Full Access, then $${fullAccess.price}/mo. Recovery room included.` },
-        { lead: `$${bf.punchCard} punch card`, detail: `${punchCard.visits} visits that never expire. Normally $${punchCard.price}.` },
+        ...membershipOffers,
+        { lead: `$${bfPunchCard} punch card`, detail: `${punchCard.visits} visits that never expire. Normally $${punchCard.price}.` },
       ],
       fine: `${fullAccess.name} is a ${fullAccess.term.toLowerCase()}.`,
       primary: { href: primaryLocation.joinUrl, label: 'Join Now' },
@@ -92,16 +100,26 @@ const seasons: Record<SeasonId, Season> = {
   holiday: {
     id: 'holiday',
     strip: {
-      text: `Give the gift of Stoik. A ${punchCard.visits}-visit punch card that never expires.`,
-      short: `Gift a ${punchCard.visits}-visit punch card. Never expires.`,
-      cta: { href: punchCard.buyUrl ?? '/memberships', label: 'Buy a punch card' },
+      text: `Holiday sale: $${offer.enrollment} enrollment, and $${offer.firstMonth} for your first month of Full Access. Ends ${holidayEnds}.`,
+      short: `Holiday sale: $${offer.enrollment} enrollment + $${offer.firstMonth} first month`,
+      cta: { href: primaryLocation.joinUrl, label: 'Join Now' },
     },
     hero: {
-      eyebrow: 'The holidays at Stoik',
-      title: 'Give Stoik.',
-      lead: 'A punch card that never expires, or apparel built for the floor. Gifts for the people who show up.',
-      primary: { href: punchCard.buyUrl ?? '/memberships', label: 'Buy a punch card' },
-      secondary: { href: site.shopUrl, label: 'Shop apparel' },
+      eyebrow: 'Membership offer',
+      title: 'Holiday sale.',
+      lead: `${offerLead} Ends ${holidayEnds}.`,
+      primary: { href: primaryLocation.joinUrl, label: 'Join Now' },
+      secondary: { href: '/memberships', label: 'View memberships' },
+    },
+    planBadge: 'Holiday sale',
+    promo: membershipPromo,
+    popup: {
+      eyebrow: 'Holiday sale',
+      title: 'Start for less.',
+      offers: membershipOffers,
+      fine: `Ends ${holidayEnds}. ${fullAccess.name} is a ${fullAccess.term.toLowerCase()}.`,
+      primary: { href: primaryLocation.joinUrl, label: 'Join Now' },
+      secondary: { href: '/memberships', label: 'Compare memberships' },
     },
     gifts: true,
   },
