@@ -1,7 +1,7 @@
 /**
  * Seasonal theme. One switch: set `activeSeason` and push.
  *   'black-friday' → Black Friday promo strip, hero and plan badge
- *   'holiday'      → holiday sale: the same membership promo, with the punch card at its regular price
+ *   'holiday'      → holiday sale: the same membership promo and punch card price
  *   null           → the everyday site (no seasonal styling at all)
  *
  * The site is static, so the season changes when this file changes and the site redeploys,
@@ -62,8 +62,9 @@ const membershipOffers = [
   { lead: `$${offer.firstMonth} first month`, detail: `On Full Access, then $${fullAccess.price}/mo. Recovery room included.` },
 ]
 const offerLead = `$${offer.enrollment} enrollment on every membership (normally $${enrollmentFee}). Start Full Access for $${offer.firstMonth} your first month, then $${fullAccess.price}/mo.`
-/** Black Friday only */
-const bfPunchCard = 79
+/** Punch card sale price. Started Black Friday; kept for the holidays with no set end date. */
+const punchCardSale = 79
+const punchCardOffer = { lead: `$${punchCardSale} punch card`, detail: `${punchCard.visits} visits that never expire. Normally $${punchCard.price}.` }
 const holidayEnds = 'December 31'
 
 const seasons: Record<SeasonId, Season> = {
@@ -83,14 +84,11 @@ const seasons: Record<SeasonId, Season> = {
     },
     planBadge: 'Black Friday',
     promo: membershipPromo,
-    passPrices: { [punchCard.id]: bfPunchCard },
+    passPrices: { [punchCard.id]: punchCardSale },
     popup: {
       eyebrow: 'Black Friday',
       title: 'Start for less.',
-      offers: [
-        ...membershipOffers,
-        { lead: `$${bfPunchCard} punch card`, detail: `${punchCard.visits} visits that never expire. Normally $${punchCard.price}.` },
-      ],
+      offers: [...membershipOffers, punchCardOffer],
       fine: `${fullAccess.name} is a ${fullAccess.term.toLowerCase()}.`,
       primary: { href: primaryLocation.joinUrl, label: 'Join Now' },
       secondary: { href: '/memberships', label: 'Compare memberships' },
@@ -113,11 +111,12 @@ const seasons: Record<SeasonId, Season> = {
     },
     planBadge: 'Holiday sale',
     promo: membershipPromo,
+    passPrices: { [punchCard.id]: punchCardSale },
     popup: {
       eyebrow: 'Holiday sale',
       title: 'Start for less.',
-      offers: membershipOffers,
-      fine: `Ends ${holidayEnds}. ${fullAccess.name} is a ${fullAccess.term.toLowerCase()}.`,
+      offers: [...membershipOffers, punchCardOffer],
+      fine: `Membership offers end ${holidayEnds}. ${fullAccess.name} is a ${fullAccess.term.toLowerCase()}.`,
       primary: { href: primaryLocation.joinUrl, label: 'Join Now' },
       secondary: { href: '/memberships', label: 'Compare memberships' },
     },
