@@ -21,8 +21,9 @@ export function render(path: string): string {
   )
 }
 
+/** Every route; `noindex` pages and forwarding pages are left out of the sitemap. */
 export function pages() {
-  return routes.map((r) => ({ path: r.path, head: renderHead(r.meta), noindex: !!r.meta.noindex }))
+  return routes.map((r) => ({ path: r.path, head: renderHead(r.meta), noindex: !!(r.meta.noindex || r.meta.redirect) }))
 }
 
 export const notFound = { path: '/404', head: renderHead(notFoundMeta) }
