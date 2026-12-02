@@ -67,7 +67,7 @@ export const media = {
 
   coachingHero: slot('media/coaching-hero', 'Coaching montage', 'Team Stoik coaches cueing members through a cable kickback, a pulldown and a leg extension', '16 / 10', '50% 45%'),
   coachingInPerson: slot('media/coaching-in-person', 'Coach cueing a client', 'A Stoik Gym coach working with a member on a machine', '4 / 5', '50% 40%'),
-  coachingPersonal: slot('media/coaching-pt', 'Coach cueing a client', 'A Stoik Gym coach cueing a member through a cable press', '4 / 5', '45% 35%'),
+  coachingPersonal: slot('media/coaching-pt', 'Coach with a client', 'A Stoik Gym coach watching a member press a kettlebell on the gym floor', '4 / 5', '50% 55%'),
   coachingLifestyle: slot('media/coaching-lifestyle', 'Lifestyle client training', 'A coach guiding a lifestyle client through lateral raises', '4 / 5', '55% 35%'),
   fitClub: slot('media/fit-club', 'Fit Club group', 'Fit Club members and Team Stoik coaches together on the gym floor', '4 / 3', '50% 62%'),
   bodybuildingClub: slot('media/bodybuilding-club', 'Bodybuilding Club session', 'Team Stoik coaches training physique athletes at Bodybuilding Club', '4 / 3', '50% 50%'),

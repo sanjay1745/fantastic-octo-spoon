@@ -22,7 +22,7 @@ export const images = {
   // Coaching page
   // Header montage: three training photos composed into one 16:10 image (like the apparel banner)
   'coaching-hero': { file: 'coaching hero montage.jpg' },
-  'coaching-pt': { file: '20261103SSM-09.jpg' },
+  'coaching-pt': { file: '20261114SSM-16.jpg' },
   'coaching-lifestyle': { file: '20260325SSM-25.jpg' },
   'fit-club': { file: 'fit club group pic.jpg' },
   'bodybuilding-club': { file: '20260528SSM-25.jpg' },
