@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react'
+import { clubs, coachingTiers, personalTraining, teamLead } from './data/coaching'
+import { coaches } from './data/coaches'
 import { locations, primaryLocation } from './data/locations'
+import { legacyRedirects } from './data/redirects'
+import { seasonalPass } from './data/season'
 import { site } from './data/site'
 import About from './pages/About'
 import Coaching from './pages/Coaching'
@@ -12,7 +16,16 @@ import Memberships from './pages/Memberships'
 import ExternalRedirect from './pages/ExternalRedirect'
 import Stub from './pages/Stub'
 import TheGym from './pages/TheGym'
-import { healthClubJsonLd, organizationJsonLd, type PageMeta } from './seo/head'
+import { absoluteUrl } from './lib/url'
+import {
+  breadcrumbJsonLd,
+  coachingJsonLd,
+  healthClubJsonLd,
+  membershipsJsonLd,
+  organizationJsonLd,
+  type PageMeta,
+  websiteJsonLd,
+} from './seo/head'
 
 export interface AppRoute {
   path: string
@@ -23,6 +36,8 @@ export interface AppRoute {
 }
 
 const city = `${primaryLocation.address.city}, ${primaryLocation.address.region}`
+const town = primaryLocation.address.city
+const crumb = (name: string, path: string) => breadcrumbJsonLd([[name, path]])
 
 export const routes: AppRoute[] = [
   {
@@ -30,7 +45,9 @@ export const routes: AppRoute[] = [
     meta: {
       path: '/',
       description: site.description,
-      jsonLd: [organizationJsonLd(), ...locations.filter((l) => l.status === 'open').map(healthClubJsonLd)],
+      image: 'og/home.jpg',
+      imageAlt: `The training floor at ${site.name} in ${city}`,
+      jsonLd: [websiteJsonLd(), organizationJsonLd(), ...locations.filter((l) => l.status === 'open').map(healthClubJsonLd)],
     },
     element: <Home />,
   },
@@ -39,8 +56,14 @@ export const routes: AppRoute[] = [
     label: 'Memberships',
     meta: {
       path: '/memberships',
-      title: 'Memberships',
-      description: `Membership plans, day passes and punch cards at ${site.name} in ${city}. Join online or book a free tour.`,
+      title: `Gym Memberships in ${city}`,
+      description: `Gym memberships in ${city}, all full access with an infrared sauna and cold plunges. Day passes and 10-visit punch cards too. Join online or book a free tour.`,
+      image: 'og/memberships.jpg',
+      imageAlt: `Members training at ${site.name}`,
+      jsonLd: [
+        crumb('Memberships', '/memberships'),
+        membershipsJsonLd(primaryLocation, [...primaryLocation.plans, ...primaryLocation.passes.map(seasonalPass)]),
+      ],
     },
     element: <Memberships />,
   },
@@ -49,8 +72,23 @@ export const routes: AppRoute[] = [
     label: 'Coaching',
     meta: {
       path: '/coaching',
-      title: 'Personal Training & Online Coaching',
-      description: `Personal training, lifestyle and contest prep online coaching, Fit Club and Bodybuilding Club with Team Stoik at ${site.name}. Book a free consultation.`,
+      title: `Personal Training & Contest Prep Coaching in ${town}`,
+      description: `Personal trainers in ${city}. One-on-one training, online lifestyle and contest prep coaching, Fit Club and Bodybuilding Club with Team Stoik. Book a free consultation.`,
+      image: 'og/coaching.jpg',
+      imageAlt: `Team Stoik coaches and members at ${site.name}`,
+      jsonLd: [
+        crumb('Coaching', '/coaching'),
+        ...coachingJsonLd(
+          primaryLocation,
+          [
+            { name: personalTraining.name, description: personalTraining.summary },
+            ...coachingTiers.map((t) => ({ name: t.name, description: t.summary })),
+            ...clubs.map((c) => ({ name: c.name, description: c.summary })),
+          ],
+          coaches,
+          teamLead,
+        ),
+      ],
     },
     element: <Coaching />,
   },
@@ -59,7 +97,10 @@ export const routes: AppRoute[] = [
     label: 'The Gym',
     meta: {
       path: '/the-gym',
-      title: 'The Gym',
+      title: `Gym with Infrared Sauna & Cold Plunge in ${town}`,
+      image: 'og/the-gym.jpg',
+      imageAlt: `Skelcore equipment at ${site.name}`,
+      jsonLd: [crumb('The Gym', '/the-gym')],
       description: `60+ pieces of Skelcore equipment, a recovery room with infrared sauna and two cold plunges, a private posing room and a pro shop. Inside ${site.name} ${primaryLocation.name}.`,
     },
     element: <TheGym />,
@@ -69,8 +110,11 @@ export const routes: AppRoute[] = [
     label: 'Reviews',
     meta: {
       path: '/reviews',
-      title: 'Reviews',
+      title: `Member Reviews & Coaching Results`,
       description: `What members say about ${site.name} in ${city}: Google reviews and coaching client stories.`,
+      image: 'og/reviews.jpg',
+      imageAlt: `Members training at ${site.name}`,
+      jsonLd: [crumb('Reviews', '/reviews')],
     },
     element: <Reviews />,
   },
@@ -91,7 +135,10 @@ export const routes: AppRoute[] = [
     label: 'About',
     meta: {
       path: '/about',
-      title: 'About',
+      title: `About Our ${town} Gym`,
+      image: 'og/about.jpg',
+      imageAlt: `The ${site.name} mural`,
+      jsonLd: [crumb('About', '/about')],
       description: `${site.name} opened in Roseville, CA in July 2025. Our story, our mission and the team behind it. ${site.tagline}`,
     },
     element: <About />,
@@ -101,8 +148,11 @@ export const routes: AppRoute[] = [
     label: 'Locations',
     meta: {
       path: '/locations',
-      title: 'Locations',
+      title: 'Gym Locations',
       description: `${site.name} locations. Now open in ${city}. More coming soon.`,
+      image: 'og/locations.jpg',
+      imageAlt: `Inside ${site.name}`,
+      jsonLd: [crumb('Locations', '/locations')],
     },
     element: <Locations />,
   },
@@ -110,9 +160,17 @@ export const routes: AppRoute[] = [
     path: `/locations/${l.slug}`,
     meta: {
       path: `/locations/${l.slug}`,
-      title: `${l.name}, ${l.address.region}`,
+      title: `Gym in ${l.name}, ${l.address.region}: Hours & Directions`,
       description: `${site.name} ${l.name}: ${l.address.street}, ${l.address.city}. Hours, directions and memberships.`,
-      jsonLd: l.status === 'open' ? [healthClubJsonLd(l)] : [],
+      image: 'og/locations.jpg',
+      imageAlt: `Inside ${site.name} ${l.name}`,
+      jsonLd: [
+        breadcrumbJsonLd([
+          ['Locations', '/locations'],
+          [l.name, `/locations/${l.slug}`],
+        ]),
+        ...(l.status === 'open' ? [healthClubJsonLd(l)] : []),
+      ],
     },
     element: <LocationDetail location={l} />,
   })),
@@ -123,6 +181,9 @@ export const routes: AppRoute[] = [
       path: '/contact',
       title: 'Book a Free Tour',
       description: `Book a free tour of ${site.name} in ${city}, or get in touch with our team.`,
+      image: 'og/contact.jpg',
+      imageAlt: `Coaches and members at ${site.name}`,
+      jsonLd: [crumb('Book a Free Tour', '/contact')],
     },
     element: <Stub eyebrow="Contact" title="Book a free tour." />,
   },
@@ -137,6 +198,25 @@ export const routes: AppRoute[] = [
     element: <Privacy />,
   },
 ]
+
+// Old Wix addresses (src/data/redirects.ts): each forwards to its closest page here
+const labelFor = (to: string) => routes.find((r) => r.path === to)?.label ?? 'the page'
+routes.push(
+  ...legacyRedirects.map<AppRoute>(({ from, to }) => {
+    const internal = to.startsWith('/')
+    return {
+      path: from,
+      meta: {
+        path: from,
+        title: internal ? labelFor(to) : 'Shop',
+        description: site.description,
+        // No noindex: an instant meta refresh is read as a permanent redirect, passing the old page's ranking on
+        redirect: internal ? absoluteUrl(to) : to,
+      },
+      element: <ExternalRedirect to={to} label={internal ? labelFor(to) : 'the Stoik shop'} />,
+    }
+  }),
+)
 
 export const notFoundMeta: PageMeta = {
   path: '/404',

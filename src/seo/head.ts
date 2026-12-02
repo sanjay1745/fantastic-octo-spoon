@@ -9,10 +9,12 @@ export interface PageMeta {
   description: string
   /** Route path, e.g. '/memberships' */
   path: string
-  /** Path in /public for the Open Graph image */
+  /** Path in /public for the Open Graph image (see scripts/og-images.mjs) */
   image?: string
+  /** Describes the Open Graph image */
+  imageAlt?: string
   noindex?: boolean
-  /** Send visitors straight to this URL (meta refresh in the pre-rendered HTML) */
+  /** Send visitors straight to this URL (meta refresh in the pre-rendered HTML). It also becomes the canonical URL. */
   redirect?: string
   /** Extra JSON-LD objects for this page */
   jsonLd?: object[]
@@ -38,7 +40,8 @@ export function renderHead(meta: PageMeta): string {
   const tags = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
-    `<link rel="canonical" href="${esc(url)}" />`,
+    // A forwarding page points search engines at its destination
+    `<link rel="canonical" href="${esc(meta.redirect ?? url)}" />`,
     meta.noindex ? `<meta name="robots" content="noindex" />` : '',
     meta.redirect ? `<meta http-equiv="refresh" content="0; url=${esc(meta.redirect)}" />` : '',
     `<meta property="og:type" content="website" />`,
@@ -49,7 +52,7 @@ export function renderHead(meta: PageMeta): string {
     `<meta property="og:image" content="${esc(image)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(site.name)}" />`,
+    `<meta property="og:image:alt" content="${esc(meta.imageAlt ?? site.name)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...(meta.jsonLd ?? []).map(
       (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`,
@@ -90,6 +93,91 @@ export function healthClubJsonLd(l: Location): object {
     })),
     founder: { '@type': 'Person', name: site.founder.name },
     sameAs: site.socials.map((s) => s.url),
+  }
+}
+
+/** Lets Google show "Stoik Gym" as the site name in results. */
+export function websiteJsonLd(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: absoluteUrl('/'),
+  }
+}
+
+/** Home › Page (› Subpage). Each crumb is [name, path]. */
+export function breadcrumbJsonLd(crumbs: [string, string][]): object {
+  const all: [string, string][] = [['Home', '/'], ...crumbs]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: all.map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: absoluteUrl(path),
+    })),
+  }
+}
+
+const gymRef = (l: Location) => ({ '@id': `${absoluteUrl(`/locations/${l.slug}`)}#gym` })
+
+/** Coaching services and the coaching team, tied to the gym. No prices: coaching is priced at a consultation. */
+export function coachingJsonLd(
+  l: Location,
+  services: { name: string; description: string }[],
+  team: { name: string; role: string }[],
+  lead: { name: string; title: string },
+): object[] {
+  const area = { '@type': 'City', name: `${l.address.city}, ${l.address.region}` }
+  return [
+    ...services.map((s) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      serviceType: s.name,
+      name: `${s.name} at ${site.name}`,
+      description: s.description,
+      provider: gymRef(l),
+      areaServed: area,
+      url: absoluteUrl('/coaching'),
+    })),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: lead.name,
+      jobTitle: 'Founder, Team Stoik',
+      description: lead.title,
+      worksFor: gymRef(l),
+    },
+    ...team.map((c) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: c.name,
+      jobTitle: c.role,
+      worksFor: gymRef(l),
+    })),
+  ]
+}
+
+/** Membership and pass prices (regular prices from data), as an offer catalog for the gym. */
+export function membershipsJsonLd(l: Location, plans: { name: string; price: number; cadence: 'month' | 'once'; summary: string }[]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: `${site.name} memberships and passes`,
+    url: absoluteUrl('/memberships'),
+    itemListElement: plans.map((p) => ({
+      '@type': 'Offer',
+      name: p.name,
+      description: p.summary,
+      price: p.price,
+      priceCurrency: 'USD',
+      offeredBy: gymRef(l),
+      ...(p.cadence === 'month'
+        ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'USD', unitCode: 'MON' } }
+        : {}),
+    })),
   }
 }
 
