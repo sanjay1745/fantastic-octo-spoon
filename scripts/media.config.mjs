@@ -61,6 +61,7 @@ export const images = {
   'coach-mel-renee': { file: 'coach mel pfp.jpg' },
   'coach-tyler-brey': { file: 'coach tyler.jpg' },
   'coach-kevin-zaragoza': { file: 'coach kev pfp.jpg' },
+  'coach-alan-smith': { file: '20261125SSM-15.jpg' },
 
   // Full-bleed
   'final-cta': { file: 'WIDE GYM FLOOR.jpg' },

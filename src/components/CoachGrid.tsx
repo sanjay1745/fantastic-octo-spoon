@@ -29,8 +29,8 @@ export default function CoachGrid({ link = true }: Props) {
     <div>
       <ul role="list" className={styles.grid}>
         {coaches.map((c, i) => (
-          <li key={c.slug} data-reveal style={{ ['--reveal-delay' as string]: `${(i % 7) * 60}ms` }}>
-            <Media slot={c.photo} className={styles.portrait} sizes="(min-width: 1100px) 14vw, (min-width: 640px) 30vw, 45vw" />
+          <li key={c.slug} data-reveal style={{ ['--reveal-delay' as string]: `${(i % 4) * 60}ms` }}>
+            <Media slot={c.photo} className={styles.portrait} sizes="(min-width: 900px) 22vw, (min-width: 640px) 30vw, 45vw" />
             <p className={styles.name}>{c.name}</p>
             <p className={styles.role}>{c.role}</p>
           </li>

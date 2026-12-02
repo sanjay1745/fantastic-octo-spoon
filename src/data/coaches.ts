@@ -46,4 +46,5 @@ export const coaches: Coach[] = [
   coach('logan-frushour', 'Logan Frushour', true, '58% 32%'),
   coach('tyler-brey', 'Tyler Brey', true),
   coach('kevin-zaragoza', 'Kevin Zaragoza', true),
+  coach('alan-smith', 'Alan Smith', true, '62% 55%'),
 ]
