@@ -115,7 +115,64 @@
 }
 .textLink:hover { color: var(--color-text); text-decoration-color: var(--color-red); }
 
-.team { border-top: 1px solid var(--color-line); }
+/* Team: Jeremy's backlit portrait sits behind the roster */
+.team { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--color-line); }
+.teamLead {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: min(92%, 70rem);
+  /* Fade out toward the bottom (the coaches) and toward the text side */
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 96%), linear-gradient(to right, transparent 0%, #000 45%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 96%), linear-gradient(to right, transparent 0%, #000 45%);
+  mask-composite: intersect;
+}
+/* The white studio backdrop is dimmed to a soft glow so the page stays near-black */
+.teamLeadSharp, .teamLeadBlur { filter: grayscale(1) brightness(0.34) contrast(1.15); }
+.teamLeadSharp img, .teamLeadBlur img { object-position: 50% 15%; }
+.teamLeadSharp {
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 62%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 62%);
+}
+.teamLeadBlur {
+  filter: grayscale(1) brightness(0.34) contrast(1.15) blur(18px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 62%);
+  mask-image: linear-gradient(to bottom, transparent 30%, #000 62%);
+}
+.teamInner { position: relative; }
+.leadName { font-weight: 600; color: var(--color-text); }
+.teamIntro { max-width: 36rem; margin-bottom: var(--space-7); }
+.teamStory { margin-top: var(--space-4); color: var(--color-text-muted); }
+.credentials {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+.credentials dt {
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  line-height: 1;
+}
+.credentials dd { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--color-text-muted); }
+@media (min-width: 640px) {
+  .credentials { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+}
+@media (min-width: 900px) {
+  .teamLead { width: min(62%, 60rem); }
+  .teamLeadSharp img, .teamLeadBlur img { object-position: 50% 0%; }
+  .teamIntro { max-width: 44%; }
+}
+@media (max-width: 899px) {
+  /* Phone: the portrait sits behind the heading, dimmer so the text reads */
+  .teamLead { height: 44rem; opacity: 0.6; }
+}
 .faq { border-top: 1px solid var(--color-line); }
 .faqGrid { display: grid; gap: var(--space-2); }
 

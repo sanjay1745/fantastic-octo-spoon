@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero'
 import SectionHeader, { Eyebrow } from '../components/SectionHeader'
 import SmartLink from '../components/SmartLink'
 import TestimonialCard from '../components/TestimonialCard'
-import { type Club, clubs, coachingTiers, formatSession, getClub, onlineCoaching, personalTraining } from '../data/coaching'
+import { type Club, clubs, coachingTiers, formatSession, getClub, onlineCoaching, personalTraining, teamLead } from '../data/coaching'
 import { faqsFor } from '../data/faq'
 import { media } from '../data/media'
 import { testimonials } from '../data/testimonials'
@@ -192,8 +192,32 @@ export default function Coaching() {
 
       {/* Team */}
       <section id="team" className={`section ${styles.team}`} aria-labelledby="team-title">
-        <div className="container">
-          <SectionHeader eyebrow="The team" id="team-title" title="Your coaches." />
+        {/* Jeremy, backlit, behind the roster: sharp at the top, blurring and fading out toward the coaches */}
+        <div className={styles.teamLead} aria-hidden="true">
+          <Media slot={teamLead.image} fill sizes="(min-width: 900px) 60vw, 100vw" className={styles.teamLeadSharp} />
+          <Media slot={{ ...teamLead.image, alt: '' }} fill sizes="(min-width: 900px) 60vw, 100vw" className={styles.teamLeadBlur} />
+        </div>
+        <div className={`container ${styles.teamInner}`}>
+          <div className={styles.teamIntro}>
+            <SectionHeader eyebrow="The team" id="team-title"               title="Your coaches."
+              lead={
+                <>
+                  Led by {teamLead.title} <strong className={styles.leadName}>{teamLead.name}</strong>.
+                </>
+              }
+            />
+            <p className={styles.teamStory} data-reveal>
+              {teamLead.story}
+            </p>
+            <dl className={styles.credentials} data-reveal>
+              {teamLead.credentials.map((c) => (
+                <div key={c.value}>
+                  <dt>{c.value}</dt>
+                  <dd>{c.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           <CoachGrid link={false} />
         </div>
       </section>

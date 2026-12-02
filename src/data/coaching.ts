@@ -1,5 +1,6 @@
 import { type DayName, formatTime } from './locations'
 import { media, type ImageSlot } from './media'
+import { site } from './site'
 
 /**
  * Coaching offerings. Coaching (personal training, online coaching) is priced at a consultation.
@@ -45,6 +46,20 @@ export const personalTraining = {
   body: 'Your coach shows you everything you need to know about training, from technique and programming to progression, and works with you toward whatever goal you set.',
   points: ['One-on-one sessions at Stoik Gym', 'Technique, programming and progression', 'Built around your goals and schedule'],
   image: media.coachingPersonal,
+}
+
+/** Who leads the coaching team (Coaching page, "Your coaches."). The coaches stay the focus; Jeremy oversees them. */
+export const teamLead = {
+  name: site.founder.name,
+  /** Shown as "Led by <title> <name>." */
+  title: site.founder.title,
+  credentials: [
+    { value: '1,000s', label: 'of client transformations, from lifestyle coaching to competition prep' },
+    { value: '20+', label: 'years in the fitness industry' },
+    { value: '2026', label: 'Team Stoik founded' },
+  ],
+  story: `${site.founder.name.split(' ')[0]} founded Team Stoik in 2026 to give back to the industry that has given him so much. He wants to develop the next generation of stage athletes, and to help everyday people whose goal isn't the stage, just feeling good when they look in the mirror.`,
+  image: media.coachingFounder,
 }
 
 export const onlineCoaching = {
