@@ -58,7 +58,7 @@ export const teamLead = {
     { value: '20+', label: 'years in the fitness industry' },
     { value: '2026', label: 'Team Stoik founded' },
   ],
-  story: `${site.founder.name.split(' ')[0]} founded Team Stoik in 2026 to give back to the industry that built him. Team Stoik coaches everyday people who want to look and feel their best, and competitors preparing for the stage, with the same standard for both. So whether your goal is the mirror or the stage, Team Stoik coaching is built for you.`,
+  story: `${site.founder.name.split(' ')[0]} founded Team Stoik in 2026 to give back to the industry that built him. Team Stoik coaches everyday people who want to look and feel their best, and competitors preparing for the stage, with the same standard for both. So whether your goal is looking your best in the mirror or on stage, Team Stoik coaching is built for you.`,
   image: media.coachingFounder,
 }
 
