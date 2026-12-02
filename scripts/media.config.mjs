@@ -4,6 +4,8 @@
 //
 //   file:  photo in /media
 //   video + t: grab a still from a video at t seconds
+//   crop:  optional [left, top, width, height] as fractions of the original (zoom in on a subject).
+//          Changing a crop doesn't change the source file's date, so re-run with --force or touch the source.
 export const tourVideo = 'STOIK GYM TOUR.mp4'
 
 export const images = {
@@ -60,8 +62,8 @@ export const images = {
   'coach-michael-lopez': { file: 'coach michael.jpg' },
   'coach-mel-renee': { file: 'coach mel pfp.jpg' },
   'coach-tyler-brey': { file: 'coach tyler.jpg' },
-  'coach-kevin-zaragoza': { file: 'coach kev pfp.jpg' },
-  'coach-alan-smith': { file: '20261125SSM-15.jpg' },
+  'coach-kevin-zaragoza': { file: 'coach kev pfp.jpg', crop: [0.02, 0.38, 0.62, 0.517] },
+  'coach-alan-smith': { file: '20261125SSM-15.jpg', crop: [0.27, 0.3, 0.62, 0.517] },
 
   // Full-bleed
   'final-cta': { file: 'WIDE GYM FLOOR.jpg' },

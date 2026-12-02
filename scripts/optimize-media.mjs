@@ -53,8 +53,20 @@ for (const [slot, cfg] of Object.entries(images)) {
     execFileSync(ffmpeg, ['-loglevel', 'error', '-y', '-ss', String(cfg.t), '-i', source, '-frames:v', '1', input])
   }
 
-  const base = sharp(input).rotate()
-  const { width: srcW } = await base.metadata()
+  let base = sharp(input).rotate()
+  if (cfg.crop) {
+    // crop: [left, top, width, height] as fractions of the original, e.g. to zoom in on one person
+    const { data, info } = await base.toBuffer({ resolveWithObject: true })
+    const [l, t, w, h] = cfg.crop
+    base = sharp(data).extract({
+      left: Math.round(l * info.width),
+      top: Math.round(t * info.height),
+      width: Math.round(w * info.width),
+      height: Math.round(h * info.height),
+    })
+  }
+  const { width: metaW } = await base.metadata()
+  const srcW = cfg.crop ? Math.round(cfg.crop[2] * metaW) : metaW
   for (const w of widths) {
     const width = Math.min(w, srcW)
     const img = base.clone().resize({ width, withoutEnlargement: true })
