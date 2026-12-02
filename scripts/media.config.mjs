@@ -7,6 +7,7 @@
 //   crop:  optional [left, top, width, height] as fractions of the original (zoom in on a subject).
 //          Changing a crop doesn't change the source file's date, so re-run with --force or touch the source.
 export const tourVideo = 'STOIK GYM TOUR.mp4'
+export const promoDrone = 'drone vertical reel for holiday promo page.mp4'
 
 export const images = {
   // Amenities
@@ -16,6 +17,9 @@ export const images = {
   posing: { file: '20260528SSM-39.jpg' },
   fuel: { video: tourVideo, t: 30.5 },
   apparel: { file: '20260805_STOIK ATHLETIX WEBSITE BANNER.png' },
+
+  // Memberships promo video poster (first frame of the loop)
+  'promo-drone': { video: promoDrone, t: 0 },
 
   // Coaching
   'coaching-in-person': { file: '20260325SSM-29.jpg' },
@@ -84,3 +88,9 @@ export const heroVideo = {
   // Phones are portrait: center 9:16 crop so we don't ship pixels that get cropped away.
   mobile: { out: 'hero-720x1280.mp4', vf: 'crop=ih*9/16:ih,scale=720:-2', crf: 32, maxrate: '600k' },
 }
+
+/** Other muted loops: source file in /media → compressed MP4 in public/media. Give each a poster in `images`. */
+export const loops = [
+  // Memberships page promo header (vertical drone flight over the floor)
+  { file: promoDrone, out: 'promo-drone-720x1280.mp4', vf: 'scale=720:-2', fps: '24000/1001', crf: 27, maxrate: '1500k' },
+]

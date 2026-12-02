@@ -2,11 +2,12 @@ import Button from '../components/Button'
 import FaqList from '../components/FaqList'
 import PageHero from '../components/PageHero'
 import PlanCard from '../components/PlanCard'
+import PromoHero from '../components/PromoHero'
 import SectionHeader from '../components/SectionHeader'
 import { faqsFor } from '../data/faq'
 import { primaryLocation } from '../data/locations'
 import { punchCardSavings } from '../data/memberships'
-import { seasonalPass } from '../data/season'
+import { season, seasonalPass } from '../data/season'
 import { joinHref, tourHref } from '../lib/cta'
 import FinalCta from '../sections/FinalCta'
 import styles from './Memberships.module.css'
@@ -15,22 +16,31 @@ export default function Memberships() {
   const loc = primaryLocation
   const delay = (i: number) => ({ ['--reveal-delay' as string]: `${i * 80}ms` })
 
+  const actions = (
+    <div className={styles.heroActions}>
+      <Button href={joinHref} variant="primary" size="lg">
+        Join Now
+      </Button>
+      <Button href={tourHref} variant="ghost" size="lg" arrow>
+        Book a free tour
+      </Button>
+    </div>
+  )
+
   return (
     <>
-      <PageHero
-        eyebrow={`Memberships · ${loc.name}`}
-        title="Choose how you commit."
-        lead="Every plan and every price, laid out plainly. Join online in a few minutes, or come see the gym first."
-      >
-        <div className={styles.heroActions}>
-          <Button href={joinHref} variant="primary" size="lg">
-            Join Now
-          </Button>
-          <Button href={tourHref} variant="ghost" size="lg" arrow>
-            Book a free tour
-          </Button>
-        </div>
-      </PageHero>
+      {/* During a promo (season.ts → membershipsHero): the offer and a vertical video; otherwise the everyday header */}
+      {season?.membershipsHero ? (
+        <PromoHero hero={season.membershipsHero}>{actions}</PromoHero>
+      ) : (
+        <PageHero
+          eyebrow={`Memberships · ${loc.name}`}
+          title="Choose how you commit."
+          lead="Every plan and every price, laid out plainly. Join online in a few minutes, or come see the gym first."
+        >
+          {actions}
+        </PageHero>
+      )}
 
       <section className="section" aria-labelledby="plans-title">
         <div className="container">

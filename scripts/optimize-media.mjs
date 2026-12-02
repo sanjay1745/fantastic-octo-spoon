@@ -1,6 +1,7 @@
 // Turns full-resolution originals in /media into web-ready files in public/media/.
 //   Images → <slot>-<width>.avif + .webp at each width in media.config.mjs
 //   Hero video → compressed, muted MP4 loops (desktop 16:9 + mobile 9:16)
+//   Other loops (`loops`) → compressed, muted MP4s
 //
 // Run: npm run media            (skips outputs that are newer than their source)
 //      npm run media -- --force (rebuild everything)
@@ -11,7 +12,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import sharp from 'sharp'
-import { heroVideo, images, widths } from './media.config.mjs'
+import { heroVideo, images, loops, widths } from './media.config.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const srcDir = path.join(root, 'media')
@@ -77,13 +78,22 @@ for (const [slot, cfg] of Object.entries(images)) {
 }
 
 if (canVideo) {
-  const source = path.join(srcDir, heroVideo.file)
-  for (const v of [heroVideo.desktop, heroVideo.mobile]) {
+  const jobs = [
+    { ...heroVideo.desktop, file: heroVideo.file },
+    { ...heroVideo.mobile, file: heroVideo.file },
+    ...loops,
+  ]
+  for (const v of jobs) {
+    const source = path.join(srcDir, v.file)
+    if (!fs.existsSync(source)) {
+      console.warn(`! ${v.out}: missing source ${path.relative(root, source)}`)
+      continue
+    }
     const out = path.join(outDir, v.out)
     if (fresh(out, source)) continue
     execFileSync(ffmpeg, [
       '-loglevel', 'error', '-y', '-i', source,
-      '-vf', `${v.vf},fps=30`,
+      '-vf', `${v.vf},fps=${v.fps ?? 30}`,
       '-an',
       '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
       '-crf', String(v.crf), '-maxrate', v.maxrate, '-bufsize', '3000k',

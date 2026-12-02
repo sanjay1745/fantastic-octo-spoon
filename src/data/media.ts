@@ -56,6 +56,15 @@ export const media = {
     alt: 'A walkthrough of the Stoik Gym training floor and recovery room',
   } satisfies VideoSlot,
 
+  /** Memberships page promo header: vertical drone flight over the floor (see `membershipsHero` in season.ts) */
+  promoVideo: {
+    kind: 'video',
+    src: 'media/promo-drone-720x1280.mp4',
+    poster: 'media/promo-drone',
+    label: 'Drone flight over the gym floor',
+    alt: 'A drone flight over the Stoik Gym training floor',
+  } satisfies VideoSlot,
+
   equipment: slot('media/equipment', 'Skelcore strength floor', 'Skelcore chrome plates racked on the Stoik Gym floor', '16 / 10', '50% 40%'),
   recovery: slot('media/recovery', 'Recovery room · sauna', 'The infrared sauna in the Stoik Gym recovery room', '4 / 5', '55% 50%'),
   coldPlunge: slot('media/cold-plunge', 'Cold plunges', 'A cold plunge tub lit up in the Stoik Gym recovery room', '4 / 5', '45% 50%'),

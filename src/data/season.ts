@@ -8,6 +8,7 @@
  * not on a timer. Offers here must match real pricing in memberships.ts / locations.ts.
  */
 import { primaryLocation } from './locations'
+import { media, type VideoSlot } from './media'
 import { enrollmentFee, type Plan } from './memberships'
 import { site } from './site'
 
@@ -40,6 +41,15 @@ export interface Season {
   }
   /** Promo prices on passes, keyed by pass id (e.g. the punch card). The normal price shows struck through. */
   passPrices?: Record<string, number>
+  /** Memberships page header during the promo: offer on the left, vertical video on the right (see PromoHero) */
+  membershipsHero?: {
+    eyebrow: string
+    /** The last word is set in silver */
+    title: string
+    lead: string
+    fine?: string
+    video: VideoSlot
+  }
   /** Promo popup, shown once per visitor per season (see PromoPopup) */
   popup?: {
     eyebrow: string
@@ -111,6 +121,13 @@ const seasons: Record<SeasonId, Season> = {
     },
     planBadge: 'Holiday sale',
     promo: membershipPromo,
+    membershipsHero: {
+      eyebrow: `Holiday sale · Ends ${holidayEnds}`,
+      title: `$${offer.enrollment} enrollment.`,
+      lead: `On every membership, normally $${enrollmentFee}. Start Full Access for $${offer.firstMonth} your first month, then $${fullAccess.price}/mo.`,
+      fine: `${fullAccess.name} is a ${fullAccess.term.toLowerCase()}. Every membership includes the recovery room.`,
+      video: media.promoVideo,
+    },
     passPrices: { [punchCard.id]: punchCardSale },
     popup: {
       eyebrow: 'Holiday sale',
