@@ -1,7 +1,7 @@
 /**
- * Google Analytics 4, plus named events for the actions that matter.
+ * Google Analytics 4 and the Google Ads tag, plus named events for the actions that matter.
  *
- * - Off until `site.gaMeasurementId` is set. In dev, events are logged to the console instead of sent.
+ * - Off until `site.gaMeasurementId` / `site.googleAds` is set. In dev, events are logged to the console instead of sent.
  * - Google's script loads after the page has finished loading, so it never delays rendering.
  * - Page views: GA4's enhanced measurement records route changes (browser history events) itself.
  * - Clicks: one delegated listener classifies links by destination, so every CTA is covered without
@@ -26,13 +26,18 @@ let started = false
 
 const optedOut = () => (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
 
-/** Send a named event (no-op until analytics is configured). */
+/** Clicks that count as a Google Ads "Website lead" conversion. The sign-up itself happens off-site, so the click is the conversion. */
+const LEAD_EVENTS = new Set(['tour_click', 'join_click', 'consult_click'])
+
+/** Send a named event (no-op until analytics is configured). Lead clicks also report a Google Ads conversion. */
 export function track(event: string, params: Params = {}) {
+  const conversion = LEAD_EVENTS.has(event) ? site.googleAds?.leadConversion : undefined
   if (import.meta.env.DEV) {
-    console.debug('[analytics]', event, params)
+    console.debug('[analytics]', event, params, conversion ? `+ Google Ads conversion ${conversion}` : '')
     return
   }
   window.gtag?.('event', event, params)
+  if (conversion) window.gtag?.('event', 'conversion', { send_to: conversion })
 }
 
 /** Which part of the page a link sits in: "promo_popup", "nav", "footer", "hero", or the id of the section's heading. */
@@ -84,7 +89,8 @@ function onClick(e: MouseEvent) {
   if (story) track('story_open', { placement: placement(story), page_path: window.location.pathname })
 }
 
-function loadGtag(id: string) {
+/** One Google script for every configured tag (GA4 and Google Ads). */
+function loadGtag(ids: string[]) {
   window.dataLayer = window.dataLayer || []
   window.gtag = function gtag() {
     // gtag expects the raw `arguments` object on the data layer
@@ -92,10 +98,10 @@ function loadGtag(id: string) {
     window.dataLayer!.push(arguments)
   }
   window.gtag('js', new Date())
-  window.gtag('config', id)
+  for (const id of ids) window.gtag('config', id)
   const s = document.createElement('script')
   s.async = true
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids[0])}`
   document.head.appendChild(s)
 }
 
@@ -103,15 +109,15 @@ function loadGtag(id: string) {
 export function initAnalytics() {
   if (started) return
   started = true
-  const id = site.gaMeasurementId
+  const ids = [site.gaMeasurementId, site.googleAds?.id].filter((x): x is string => !!x)
   if (import.meta.env.DEV) {
     // Dev: no network calls, just log events so they can be checked in the console
     document.addEventListener('click', onClick, { capture: true })
     return
   }
-  if (!id || optedOut()) return
+  if (!ids.length || optedOut()) return
   document.addEventListener('click', onClick, { capture: true })
-  const start = () => loadGtag(id)
+  const start = () => loadGtag(ids)
   if (document.readyState === 'complete') setTimeout(start, 0)
   else window.addEventListener('load', () => setTimeout(start, 0), { once: true })
 }

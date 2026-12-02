@@ -19,7 +19,7 @@ export interface PolicySection {
 
 export const privacy = {
   /** Shown on the page as "Effective <date>" */
-  effective: 'November 15, 2026',
+  effective: 'December 1, 2026',
   intro: `This policy explains what information the ${site.name} website collects, how we use it, and the choices you have. It covers this website only. Memberships, bookings, payments and store orders are handled by the outside services listed below, which have their own privacy policies.`,
   sections: [
     {
@@ -33,6 +33,10 @@ export const privacy = {
         {
           label: 'Usage information.',
           text: 'We use Google Analytics to see how the site is used: which pages are viewed, which buttons and links are clicked, the general area you are visiting from (city level), your device and browser type, and the site or ad that brought you here. Google Analytics uses cookies to do this. We do not use it to identify you personally.',
+        },
+        {
+          label: 'Advertising measurement.',
+          text: 'We advertise on Google. The Google Ads tag on this site uses cookies to tell us when someone who clicked one of our ads goes on to book a tour, start a membership sign-up or request a coaching consultation, so we can see which ads work. Google may also use it to show our ads to people who have visited this site.',
         },
         {
           label: 'Hosting logs.',
@@ -54,8 +58,8 @@ export const privacy = {
       id: 'cookies',
       title: 'Cookies and analytics',
       body: [
-        'Google Analytics sets cookies in your browser so it can tell visits apart. You can block or delete cookies in your browser settings, or install Google’s Analytics Opt-out Browser Add-on.',
-        'If your browser sends a Global Privacy Control signal, we do not load Google Analytics for your visit.',
+        'Google Analytics and Google Ads set cookies in your browser so they can tell visits apart and connect an ad click to what happens next. You can block or delete cookies in your browser settings, install Google’s Analytics Opt-out Browser Add-on, or manage ad personalization in your Google account’s My Ad Center.',
+        'If your browser sends a Global Privacy Control signal, we do not load Google Analytics or Google Ads for your visit.',
       ],
     },
     {

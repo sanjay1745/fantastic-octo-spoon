@@ -37,6 +37,15 @@ export const site = {
    * Not the numeric property ID (414344865). Set to null to turn analytics off. See src/lib/analytics.ts.
    */
   gaMeasurementId: 'G-4PQMC92F2S' as string | null,
+  /**
+   * Google Ads tag (shares Google's script with GA4). `leadConversion` is the "Website lead" conversion's
+   * send_to value. It fires on clicks that lead to a tour booking, a membership sign-up or a coaching
+   * consultation (see LEAD_EVENTS in src/lib/analytics.ts). Set to null to turn Google Ads off.
+   */
+  googleAds: { id: 'AW-18204606080', leadConversion: 'AW-18204606080/v-0aCJWlqsMdEID90OhD' } as {
+    id: string
+    leadConversion: string
+  } | null,
   founder: {
     name: 'Jeremy Buendia',
     title: "4x Men's Physique Olympia Champion",
