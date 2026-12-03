@@ -35,6 +35,9 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link to="/personal-training">Personal Training</Link>
+              </li>
+              <li>
                 <Link to="/contact">Contact</Link>
               </li>
             </ul>

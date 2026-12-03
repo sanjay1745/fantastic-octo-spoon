@@ -160,6 +160,20 @@ export function coachingJsonLd(
   ]
 }
 
+/** The personal training service, for its own landing page: the city plus the nearby cities members come from. */
+export function personalTrainingJsonLd(l: Location, description: string): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Personal training',
+    name: `Personal training at ${site.name} ${l.name}`,
+    description,
+    provider: gymRef(l),
+    areaServed: [l.address.city, ...(l.nearby ?? [])].map((name) => ({ '@type': 'City', name: `${name}, ${l.address.region}` })),
+    url: absoluteUrl('/personal-training'),
+  }
+}
+
 /** Membership and pass prices (regular prices from data), as an offer catalog for the gym. */
 export function membershipsJsonLd(l: Location, plans: { name: string; price: number; cadence: 'month' | 'once'; summary: string }[]): object {
   return {

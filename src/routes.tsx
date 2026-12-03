@@ -10,6 +10,7 @@ import Coaching from './pages/Coaching'
 import Home from './pages/Home'
 import LocationDetail from './pages/LocationDetail'
 import Locations from './pages/Locations'
+import PersonalTraining from './pages/PersonalTraining'
 import Privacy from './pages/Privacy'
 import Reviews from './pages/Reviews'
 import Memberships from './pages/Memberships'
@@ -23,6 +24,7 @@ import {
   healthClubJsonLd,
   membershipsJsonLd,
   organizationJsonLd,
+  personalTrainingJsonLd,
   type PageMeta,
   websiteJsonLd,
 } from './seo/head'
@@ -37,6 +39,10 @@ export interface AppRoute {
 
 const city = `${primaryLocation.address.city}, ${primaryLocation.address.region}`
 const town = primaryLocation.address.city
+const near = (primaryLocation.nearby ?? []).slice(0, 3)
+const ptDescription = `One-on-one personal training in ${city} with Team Stoik coaches, for lifestyle clients and competitors.${
+  near.length ? ` Near ${near.slice(0, -1).join(', ')} and ${near.at(-1)}.` : ''
+} Book a free consultation.`
 const crumb = (name: string, path: string) => breadcrumbJsonLd([[name, path]])
 
 export const routes: AppRoute[] = [
@@ -72,8 +78,8 @@ export const routes: AppRoute[] = [
     label: 'Coaching',
     meta: {
       path: '/coaching',
-      title: `Personal Training & Contest Prep Coaching in ${town}`,
-      description: `Personal trainers in ${city}. One-on-one training, online lifestyle and contest prep coaching, Fit Club and Bodybuilding Club with Team Stoik. Book a free consultation.`,
+      title: `Online Coaching & Contest Prep in ${town}`,
+      description: `Team Stoik coaching in ${city}: online lifestyle and contest prep coaching, personal training, Fit Club and Bodybuilding Club. Book a free consultation.`,
       image: 'og/coaching.jpg',
       imageAlt: `Team Stoik coaches and members at ${site.name}`,
       jsonLd: [
@@ -91,6 +97,26 @@ export const routes: AppRoute[] = [
       ],
     },
     element: <Coaching />,
+  },
+  {
+    // Landing page for "personal trainer Roseville"; the full coaching menu stays on /coaching
+    path: '/personal-training',
+    label: 'Personal Training',
+    meta: {
+      path: '/personal-training',
+      title: `Personal Trainers in ${city}`,
+      description: ptDescription,
+      image: 'og/personal-training.jpg',
+      imageAlt: `A Team Stoik personal trainer coaching a member at ${site.name}`,
+      jsonLd: [
+        breadcrumbJsonLd([
+          ['Coaching', '/coaching'],
+          ['Personal training', '/personal-training'],
+        ]),
+        personalTrainingJsonLd(primaryLocation, ptDescription),
+      ],
+    },
+    element: <PersonalTraining />,
   },
   {
     path: '/the-gym',

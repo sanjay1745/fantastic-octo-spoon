@@ -9,7 +9,7 @@ export interface Faq {
   q: string
   a: string
   /** Where it appears */
-  tags: ('home' | 'memberships' | 'coaching' | 'gym')[]
+  tags: ('home' | 'memberships' | 'coaching' | 'gym' | 'personal-training')[]
 }
 
 const plan = (id: string) => {
@@ -24,6 +24,7 @@ const punchCardPrice = () => {
 }
 const hours = loc.hours.map((h) => `${h.label}: ${formatHours(h)}`).join(' · ')
 const [street, cityLine] = formatAddressLines(loc)
+const nearby = (loc.nearby ?? []).join(', ').replace(/, ([^,]*)$/, ' and $1')
 
 export const faqs: Faq[] = [
   {
@@ -91,6 +92,36 @@ export const faqs: Faq[] = [
     q: `Who can join ${getClub('bodybuilding-club').name}?`,
     a: `${getClub('bodybuilding-club').name} is exclusive to Team Stoik contest prep clients, and it's free for them.`,
     tags: ['coaching'],
+  },
+  {
+    id: 'pt-cost',
+    q: 'How much does personal training cost?',
+    a: 'It depends on your goals and how often you train, so pricing is shared at a free consultation. Booking one costs nothing.',
+    tags: ['personal-training'],
+  },
+  {
+    id: 'pt-beginner',
+    q: "I'm new to the gym. Is personal training right for me?",
+    a: 'Yes. Your coach teaches you technique, programming and progression from the first session, at a pace that fits where you are starting from.',
+    tags: ['personal-training'],
+  },
+  {
+    id: 'pt-where',
+    q: 'Where do personal training sessions take place?',
+    a: `At ${site.name}, ${street}, ${cityLine}.${loc.landmark ? ` ${loc.landmark}.` : ''}${nearby ? ` A short drive from ${nearby}.` : ''}`,
+    tags: ['personal-training'],
+  },
+  {
+    id: 'pt-competitors',
+    q: 'Do you coach bodybuilding and physique competitors?',
+    a: `Yes. Team Stoik coaches contest prep clients as well as lifestyle clients, under ${site.founder.title} ${site.founder.name}.`,
+    tags: ['personal-training'],
+  },
+  {
+    id: 'pt-online',
+    q: 'Can I be coached online instead?',
+    a: `Yes. Team Stoik offers lifestyle and contest prep coaching online. Lifestyle clients also get ${getClub('fit-club').name} free.`,
+    tags: ['personal-training'],
   },
   {
     id: 'hours',

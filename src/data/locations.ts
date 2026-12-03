@@ -29,6 +29,8 @@ export interface Location {
   }
   /** Wayfinding hint shown under the address */
   landmark?: string
+  /** Nearby cities members drive in from (local search copy and areaServed) */
+  nearby?: string[]
   phone: string
   email: string
   hours: OpeningHours[]
@@ -55,6 +57,7 @@ export const locations: Location[] = [
       country: 'US',
     },
     landmark: "Same plaza as Trader Joe's",
+    nearby: ['Rocklin', 'Granite Bay', 'Citrus Heights', 'Antelope', 'Lincoln'],
     phone: '916-306-1697',
     email: 'support@stoikgym.com',
     hours: [

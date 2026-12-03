@@ -2,6 +2,7 @@ import Button from '../components/Button'
 import CoachGrid, { TeamStoikLogo } from '../components/CoachGrid'
 import Media from '../components/Media'
 import SectionHeader from '../components/SectionHeader'
+import SmartLink from '../components/SmartLink'
 import { media } from '../data/media'
 import { consultHref } from '../lib/cta'
 import styles from './Coaching.module.css'
@@ -13,6 +14,8 @@ const programs = [
     title: 'Personal training',
     points: ['One-on-one sessions on the Stoik Gym floor', 'Technique, programming and progression', 'Built around your goals and schedule'],
     image: media.coachingInPerson,
+    href: '/personal-training',
+    more: 'About personal training',
   },
   {
     id: 'online',
@@ -20,6 +23,8 @@ const programs = [
     title: 'Online coaching',
     points: ['Lifestyle and contest prep coaching', 'Free Fit Club or Bodybuilding Club access', 'Coached by the same team, wherever you train'],
     image: media.coachingOnline,
+    href: '/coaching#online-coaching',
+    more: 'About online coaching',
   },
 ]
 
@@ -49,6 +54,9 @@ export default function Coaching() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+                <SmartLink href={p.href} className={styles.more}>
+                  {p.more}
+                </SmartLink>
               </div>
             </article>
           ))}

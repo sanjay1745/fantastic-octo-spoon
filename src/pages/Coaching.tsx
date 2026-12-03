@@ -8,6 +8,7 @@ import SmartLink from '../components/SmartLink'
 import TestimonialCard from '../components/TestimonialCard'
 import { type Club, clubs, coachingTiers, formatSession, getClub, onlineCoaching, personalTraining, teamLead } from '../data/coaching'
 import { faqsFor } from '../data/faq'
+import { primaryLocation } from '../data/locations'
 import { media } from '../data/media'
 import { testimonials } from '../data/testimonials'
 import { consultFor } from '../lib/cta'
@@ -111,8 +112,11 @@ export default function Coaching() {
               <Button href={consultFor('personal-training')} variant="light" arrow>
                 Book a consultation
               </Button>
-              <p className={styles.priceNote}>Pricing is shared at your free consultation.</p>
+              <SmartLink href="/personal-training" className={styles.textLink}>
+                Personal trainers in {primaryLocation.address.city}
+              </SmartLink>
             </div>
+            <p className={styles.priceNote}>Pricing is shared at your free consultation.</p>
           </div>
         </div>
       </section>

@@ -48,6 +48,33 @@ export const personalTraining = {
   image: media.coachingPersonal,
 }
 
+/**
+ * The /personal-training page: built to rank for "personal trainer Roseville".
+ * Facts only (no prices: coaching is priced at a consultation).
+ */
+export const personalTrainingPage = {
+  steps: [
+    { title: 'Free consultation', body: 'Tell us your goals, your schedule and where you are starting from. Pricing is shared here.' },
+    { title: 'Matched with a coach', body: 'We pair you with the Team Stoik coach who fits your goals, whether that is the mirror or the stage.' },
+    { title: 'Train one-on-one', body: 'Sessions on the Stoik Gym floor. Your coach handles technique, programming and progression.' },
+  ],
+  audiences: [
+    {
+      title: 'New to training',
+      body: 'Learn how to train properly from day one: the lifts, the machines and a plan you can follow.',
+    },
+    {
+      title: 'Lifestyle clients',
+      body: 'Look and feel your best with a plan that fits real life, and a coach who keeps you accountable.',
+    },
+    {
+      title: 'Competitors',
+      body: 'Contest prep from the team behind Stoik Gym, built around your show and your timeline.',
+    },
+  ],
+  hero: media.coachingInPerson,
+}
+
 /** Who leads the coaching team (Coaching page, "Your coaches."). The coaches stay the focus; Jeremy oversees them. */
 export const teamLead = {
   name: site.founder.name,

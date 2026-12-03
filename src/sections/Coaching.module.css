@@ -49,3 +49,13 @@
   .programs { grid-template-columns: 1fr 1fr; }
   .programBody { padding: var(--space-6); }
 }
+.more {
+  justify-self: start;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-line-strong);
+}
+.more:hover { text-decoration-color: var(--color-red); }
