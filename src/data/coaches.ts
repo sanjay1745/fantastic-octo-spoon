@@ -101,6 +101,55 @@ const alanSmith: Partial<Coach> = {
   },
 }
 
+const kevinZaragoza: Partial<Coach> = {
+  specialties: ['Bodybuilding', 'Contest prep', 'Biomechanics', 'Nutrition coaching'],
+  certifications: ['NSCA Certified Strength and Conditioning Specialist (CSCS)', 'B.S. Kinesiology, San Francisco State University'],
+  profile: {
+    headline: 'Nationally qualified open bodybuilder and personal trainer',
+    highlights: [
+      { value: '6', label: 'years of personal training and coaching' },
+      { value: '2', label: 'Bodybuilding overall wins across 8 shows' },
+      { value: 'CSCS', label: 'NSCA certified, with a B.S. in Kinesiology from SF State' },
+    ],
+    quote: 'Where the mind goes, the body will follow.',
+    sections: [
+      {
+        title: 'Background',
+        body: [
+          'My name is Kevin Zaragoza. I’m a nationally qualified open bodybuilder and have been actively competing for 7 years. I graduated from San Francisco State University with a Bachelor’s degree in Kinesiology specializing in exercise science. I also am NSCA certified with a CSCS. I have a vast knowledge of training, biomechanics, supplementation, nutrition coaching, and have been personal training and coaching for 6 years, both in big box gyms and private training facilities.',
+        ],
+      },
+      {
+        title: 'My competitive journey',
+        body: [
+          'My competitive journey started off as competing in Men’s Physique, but eventually switched to bodybuilding shortly after outgrowing the division. I have competed in 8 total shows, 2 of which I won the overall for Bodybuilding. I am currently working towards winning my pro card and becoming an IFBB pro.',
+          'I have been training since 2016 and originally found bodybuilding as an outlet and a form of therapy for myself during my high school and college years. It was the one thing I was always truly passionate about, and the one thing that I could accredit myself for that no one could take away from me. I’ve had several mentors throughout my career, but when I first started out I had to figure everything out on my own, and learn through trial and error.',
+        ],
+      },
+      {
+        title: 'Why I coach',
+        body: [
+          'My goal as a coach is to guide others towards their goals, without making the same mistakes I made when I first got into bodybuilding. I believe in making the process easier for my clients by guiding them in the right direction, and helping them develop the right habits right from the get go. Not only do I want to get my clients in shape, but I also help educate them along the way, and show them the right way to do it along with making it sustainable and enjoyable.',
+        ],
+      },
+      {
+        title: 'Philosophy & mindset',
+        body: [
+          'I’m a firm believer in enjoying the process and being present in your fitness journey without making it seem like a chore, and I’ve learned that bodybuilding is more of a mental game rather than physical. After all, your mindset is your strongest asset, and if you aren’t enjoying what you’re doing and it takes from your life more than it gives, what’s the point of doing it? Most importantly, I want anyone who works with me to walk away better than when they first started with me, not just physically but also mentally. I believe where the mind goes, the body will follow, and instilling the right mentality into anyone will make them a better person in all aspects.',
+        ],
+      },
+      {
+        title: 'What Stoik means to me',
+        body: [
+          'Stoik to me is a mindset. It means to win the day, no matter what life throws at you. It’s easy to be perfect with your goals when everything in life is lined up, but the reality is that in life things don’t always go as planned. Obstacles and roadblocks will happen. Life will throw curveballs at you. Timelines will change. But at the end of the day, taking small steps to improve and get better each and every day, even by a tiny margin, is a win. And by having the right mindset, the right headspace, and the right community around you to support it, it will make those wins so much easier.',
+        ],
+      },
+    ],
+    summary:
+      'Kevin Zaragoza is a nationally qualified open bodybuilder and NSCA-certified personal trainer (CSCS) at Stoik Gym in Roseville, CA, with a B.S. in Kinesiology.',
+  },
+}
+
 export const coaches: Coach[] = [
   coach('cinthia-beltran', 'Cinthia Beltran', true, '40% 30%'),
   coach('michael-lopez', 'Michael Lopez', true),
@@ -108,12 +157,12 @@ export const coaches: Coach[] = [
   coach('stephanie-pleasas', 'Stephanie Pleasas', true, '50% 35%'),
   coach('logan-frushour', 'Logan Frushour', true, '58% 32%'),
   coach('tyler-brey', 'Tyler Brey', true),
-  coach('kevin-zaragoza', 'Kevin Zaragoza', true, '50% 50%'),
+  coach('kevin-zaragoza', 'Kevin Zaragoza', true, '50% 50%', kevinZaragoza),
   coach('alan-smith', 'Alan Smith', true, '50% 50%', alanSmith),
 ]
 
 /** Coaches who take one-on-one personal training clients (shown on /personal-training) */
-const personalTrainerSlugs = ['cinthia-beltran', 'logan-frushour', 'alan-smith']
+const personalTrainerSlugs = ['cinthia-beltran', 'logan-frushour', 'kevin-zaragoza', 'alan-smith']
 export const personalTrainers = coaches.filter((c) => personalTrainerSlugs.includes(c.slug))
 
 /** Coaches with a bio get a page at /coaches/<slug> */

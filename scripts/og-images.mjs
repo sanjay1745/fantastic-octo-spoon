@@ -19,6 +19,7 @@ const pages = {
   'personal-training': { slot: 'coaching-in-person', position: 'centre' },
   // Coach pages (one per coach with a bio)
   'coach-alan-smith': { slot: 'coach-alan-smith', position: 'north' },
+  'coach-kevin-zaragoza': { slot: 'coach-kevin-zaragoza', position: 'north' },
   'the-gym': { slot: 'equipment', position: 'centre' },
   reviews: { slot: 'coaching-hero', position: 'centre' },
   about: { slot: 'gallery-mural', position: 'centre' },
