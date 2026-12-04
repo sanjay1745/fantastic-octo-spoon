@@ -7,6 +7,7 @@ import SectionHeader, { Eyebrow } from '../components/SectionHeader'
 import SmartLink from '../components/SmartLink'
 import TestimonialCard from '../components/TestimonialCard'
 import { personalTraining, personalTrainingPage as page, teamLead } from '../data/coaching'
+import { personalTrainers } from '../data/coaches'
 import { faqsFor } from '../data/faq'
 import { formatHours, primaryLocation as loc } from '../data/locations'
 import { media } from '../data/media'
@@ -114,7 +115,7 @@ export default function PersonalTraining() {
             }
           />
           <div className={styles.team}>
-            <CoachGrid link={false} />
+            <CoachGrid link={false} coaches={personalTrainers} role="Personal trainer" />
           </div>
         </div>
       </section>

@@ -48,3 +48,7 @@ export const coaches: Coach[] = [
   coach('kevin-zaragoza', 'Kevin Zaragoza', true, '50% 50%'),
   coach('alan-smith', 'Alan Smith', true, '50% 50%'),
 ]
+
+/** Coaches who take one-on-one personal training clients (shown on /personal-training) */
+const personalTrainerSlugs = ['cinthia-beltran', 'logan-frushour', 'alan-smith']
+export const personalTrainers = coaches.filter((c) => personalTrainerSlugs.includes(c.slug))

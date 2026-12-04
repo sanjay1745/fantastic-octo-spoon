@@ -1,4 +1,4 @@
-import { coaches } from '../data/coaches'
+import { type Coach, coaches as allCoaches } from '../data/coaches'
 import { asset } from '../lib/url'
 import Button from './Button'
 import styles from './CoachGrid.module.css'
@@ -21,18 +21,22 @@ export function TeamStoikLogo({ className }: { className?: string }) {
 interface Props {
   /** Show the "Meet the coaches" link (hide it on the coaching page itself) */
   link?: boolean
+  /** Which coaches to show (default: the whole team) */
+  coaches?: Coach[]
+  /** Label under each name, in place of the coach's role */
+  role?: string
 }
 
 /** Team Stoik roster with portraits. */
-export default function CoachGrid({ link = true }: Props) {
+export default function CoachGrid({ link = true, coaches = allCoaches, role }: Props) {
   return (
     <div>
-      <ul role="list" className={styles.grid}>
+      <ul role="list" className={`${styles.grid} ${coaches.length === 3 ? styles.three : ''}`}>
         {coaches.map((c, i) => (
           <li key={c.slug} data-reveal style={{ ['--reveal-delay' as string]: `${(i % 4) * 60}ms` }}>
             <Media slot={c.photo} className={styles.portrait} sizes="(min-width: 900px) 22vw, (min-width: 640px) 30vw, 45vw" />
             <p className={styles.name}>{c.name}</p>
-            <p className={styles.role}>{c.role}</p>
+            <p className={styles.role}>{role ?? c.role}</p>
           </li>
         ))}
       </ul>

@@ -16,3 +16,7 @@
 @media (min-width: 900px) {
   .grid { grid-template-columns: repeat(4, 1fr); }
 }
+/* A short roster (e.g. the personal trainers): three across from tablet up */
+@media (min-width: 640px) {
+  .three { grid-template-columns: repeat(3, 1fr); max-width: 60rem; }
+}
