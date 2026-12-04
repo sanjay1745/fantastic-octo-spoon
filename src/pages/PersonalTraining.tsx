@@ -44,7 +44,7 @@ export default function PersonalTraining() {
       {/* What personal training is */}
       <section className="section" aria-labelledby="pt-what-title">
         <div className={`container ${styles.split}`}>
-          <Media slot={personalTraining.image} className={styles.splitMedia} sizes="(min-width: 900px) 45vw, 100vw" />
+          <Media slot={page.photo} className={styles.splitMedia} sizes="(min-width: 900px) 45vw, 100vw" />
           <div className={styles.splitBody} data-reveal>
             <Eyebrow>One-on-one</Eyebrow>
             <h2 id="pt-what-title" className="h2">

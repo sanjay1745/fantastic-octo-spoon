@@ -72,7 +72,10 @@ export const personalTrainingPage = {
       body: 'Contest prep from the team behind Stoik Gym, built around your show and your timeline.',
     },
   ],
-  hero: media.coachingInPerson,
+  /** Header photo: an everyday member with a coach, so the page reads as approachable (not bodybuilders) */
+  hero: { ...media.coachingPersonal, focus: '50% 30%' },
+  /** One-on-one section photo */
+  photo: media.coachingLifestyle,
 }
 
 /** Who leads the coaching team (Coaching page, "Your coaches."). The coaches stay the focus; Jeremy oversees them. */
