@@ -6,6 +6,7 @@ import { type Coach, personalTrainers } from '../data/coaches'
 import { media } from '../data/media'
 import { primaryLocation as loc } from '../data/locations'
 import { consultFor } from '../lib/cta'
+import { asset } from '../lib/url'
 import FinalCta from '../sections/FinalCta'
 import styles from './CoachProfile.module.css'
 
@@ -60,6 +61,35 @@ export default function CoachProfile({ coach }: { coach: Coach }) {
               <p>“{profile.quote}”</p>
               <footer>{coach.name}</footer>
             </blockquote>
+          </div>
+        </section>
+      )}
+
+      {(profile.intro || profile.gallery?.length) && (
+        <section className={`section ${styles.ruledBottom}`} aria-labelledby="coach-media-title">
+          <div className="container">
+            <SectionHeader eyebrow="On the floor" id="coach-media-title" title={`See ${first} coach.`} />
+            <div className={styles.mediaGrid}>
+              {profile.intro?.src && (
+                <figure className={styles.intro} data-reveal>
+                  {/* Plays only when tapped (with sound); captions are burned into the video */}
+                  <video
+                    className={styles.introVideo}
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={profile.intro.poster ? asset(`${profile.intro.poster}-800.webp`) : undefined}
+                    aria-label={profile.intro.alt}
+                  >
+                    <source src={asset(profile.intro.src)} type="video/mp4" />
+                  </video>
+                  <figcaption className={styles.caption}>Meet {first} · with sound</figcaption>
+                </figure>
+              )}
+              {profile.gallery?.map((g) => (
+                <Media key={g.src} slot={g} className={styles.photo} sizes="(min-width: 1000px) 30vw, 50vw" />
+              ))}
+            </div>
           </div>
         </section>
       )}

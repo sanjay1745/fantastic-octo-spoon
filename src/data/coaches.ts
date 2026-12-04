@@ -1,4 +1,4 @@
-import type { ImageSlot } from './media'
+import type { ImageSlot, VideoSlot } from './media'
 
 /**
  * Coaching team. Each coach gets a profile card; a coach with a `profile` (bio supplied by the coach)
@@ -18,7 +18,20 @@ export interface CoachProfile {
   sections: { title: string; body: string[] }[]
   /** Page description for search results (about 150 characters) */
   summary: string
+  /** Intro video with sound (played on tap), from the `loops` list in scripts/media.config.mjs */
+  intro?: VideoSlot
+  /** Photos of the coach at work */
+  gallery?: ImageSlot[]
 }
+
+const action = (slot: string, alt: string, focus = '50% 40%'): ImageSlot => ({
+  kind: 'image',
+  src: `media/${slot}`,
+  alt,
+  label: alt,
+  aspect: '9 / 16',
+  focus,
+})
 
 export interface Coach {
   slug: string
@@ -147,6 +160,17 @@ const kevinZaragoza: Partial<Coach> = {
     ],
     summary:
       'Kevin Zaragoza is a nationally qualified open bodybuilder and NSCA-certified personal trainer (CSCS) at Stoik Gym in Roseville, CA, with a B.S. in Kinesiology.',
+    intro: {
+      kind: 'video',
+      src: 'media/coach-kevin-zaragoza-intro.mp4',
+      poster: 'media/coach-kevin-zaragoza-intro',
+      label: 'Kevin Zaragoza intro video',
+      alt: 'Kevin Zaragoza introduces himself and his coaching at Stoik Gym',
+    },
+    gallery: [
+      action('coach-kevin-zaragoza-skelcore', 'Kevin Zaragoza coaching a member on a Skelcore machine', '45% 35%'),
+      action('coach-kevin-zaragoza-row', 'Kevin Zaragoza coaching a member through a seated row', '35% 40%'),
+    ],
   },
 }
 

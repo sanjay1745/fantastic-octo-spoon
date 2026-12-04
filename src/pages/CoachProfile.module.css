@@ -75,3 +75,23 @@
   .bioGrid { grid-template-columns: 2fr 3fr; gap: var(--space-8); align-items: start; }
   .bioIntro { position: sticky; top: calc(var(--nav-height) + var(--space-7)); }
 }
+
+/* Intro video + photos */
+.ruledBottom { border-bottom: 1px solid var(--color-line); }
+.mediaGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); align-items: start; }
+.intro { grid-column: 1 / -1; justify-self: center; width: min(100%, 24rem); }
+.intro { display: grid; gap: var(--space-2); }
+.introVideo {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.caption { font-size: var(--text-sm); color: var(--color-text-dim); }
+.photo { border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
+@media (min-width: 1000px) {
+  .mediaGrid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .intro { grid-column: auto; width: 100%; }
+}

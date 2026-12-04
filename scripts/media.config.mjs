@@ -68,6 +68,10 @@ export const images = {
   'coach-tyler-brey': { file: 'coach tyler.jpg' },
   'coach-kevin-zaragoza': { file: 'coach kev pfp.jpg', crop: [0.02, 0.38, 0.62, 0.517] },
   'coach-alan-smith': { file: '20261125SSM-15.jpg', crop: [0.27, 0.3, 0.62, 0.517] },
+  // Coach pages: in-action photos and intro video posters
+  'coach-kevin-zaragoza-skelcore': { file: 'coach kevin.jpg' },
+  'coach-kevin-zaragoza-row': { file: '20260325SSM-29.jpg' },
+  'coach-kevin-zaragoza-intro': { video: '20260401_kevin intro .mp4', t: 1 },
 
   // Full-bleed
   'final-cta': { file: 'WIDE GYM FLOOR.jpg' },
@@ -89,8 +93,10 @@ export const heroVideo = {
   mobile: { out: 'hero-720x1280.mp4', vf: 'crop=ih*9/16:ih,scale=720:-2', crf: 32, maxrate: '600k' },
 }
 
-/** Other muted loops: source file in /media → compressed MP4 in public/media. Give each a poster in `images`. */
+/** Other videos: source file in /media → compressed MP4 in public/media (muted unless `audio: true`). Give each a poster in `images`. */
 export const loops = [
   // Memberships page promo header (vertical drone flight over the floor)
   { file: promoDrone, out: 'promo-drone-720x1280.mp4', vf: 'scale=720:-2', fps: '24000/1001', crf: 27, maxrate: '1500k' },
+  // Coach intro videos (with sound, played on tap on the coach's page)
+  { file: '20260401_kevin intro .mp4', out: 'coach-kevin-zaragoza-intro.mp4', vf: 'scale=720:-2', fps: '24000/1001', crf: 27, maxrate: '1600k', audio: true },
 ]

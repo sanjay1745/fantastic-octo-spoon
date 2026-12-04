@@ -1,7 +1,7 @@
 // Turns full-resolution originals in /media into web-ready files in public/media/.
 //   Images → <slot>-<width>.avif + .webp at each width in media.config.mjs
 //   Hero video → compressed, muted MP4 loops (desktop 16:9 + mobile 9:16)
-//   Other loops (`loops`) → compressed, muted MP4s
+//   Other loops (`loops`) → compressed MP4s (muted unless `audio: true`, e.g. coach intro videos)
 //
 // Run: npm run media            (skips outputs that are newer than their source)
 //      npm run media -- --force (rebuild everything)
@@ -94,7 +94,7 @@ if (canVideo) {
     execFileSync(ffmpeg, [
       '-loglevel', 'error', '-y', '-i', source,
       '-vf', `${v.vf},fps=${v.fps ?? 30}`,
-      '-an',
+      ...(v.audio ? ['-c:a', 'aac', '-b:a', '96k', '-ac', '2'] : ['-an']),
       '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
       '-crf', String(v.crf), '-maxrate', v.maxrate, '-bufsize', '3000k',
       '-movflags', '+faststart',
