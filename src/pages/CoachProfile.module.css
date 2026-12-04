@@ -1,0 +1,77 @@
+.hero {
+  padding-top: calc(var(--nav-height) + clamp(4.5rem, 8vw, 6rem));
+  padding-bottom: clamp(var(--space-8), 6vw, var(--space-9));
+  border-bottom: 1px solid var(--color-line);
+}
+.heroGrid { display: grid; gap: var(--space-7); align-items: center; }
+.portrait { border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
+.heroBody { display: grid; gap: var(--space-4); justify-items: start; }
+.name { line-height: 0.95; }
+
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tags li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  margin-top: var(--space-2);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+.highlights dt {
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  line-height: 1;
+}
+.highlights dd { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--color-text-muted); }
+
+.actions { margin-top: var(--space-3); }
+.note { font-size: var(--text-sm); color: var(--color-text-dim); }
+
+/* Pull quote */
+.quoteSection { border-bottom: 1px solid var(--color-line); }
+.quote { max-width: 56rem; }
+.quote p {
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+  line-height: 1.08;
+}
+.quote footer {
+  margin-top: var(--space-5);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-silver);
+}
+
+/* Bio */
+.bioGrid { display: grid; gap: var(--space-4); }
+.bio { display: grid; gap: var(--space-7); max-width: 42rem; }
+.bioPart { display: grid; gap: var(--space-3); }
+.bioPart p { color: var(--color-text-muted); line-height: 1.7; }
+
+.ruled { border-top: 1px solid var(--color-line); }
+.more { margin-top: var(--space-6); }
+
+@media (min-width: 640px) {
+  .highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+}
+@media (min-width: 900px) {
+  .heroGrid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+}
+@media (min-width: 1000px) {
+  .bioGrid { grid-template-columns: 2fr 3fr; gap: var(--space-8); align-items: start; }
+  .bioIntro { position: sticky; top: calc(var(--nav-height) + var(--space-7)); }
+}

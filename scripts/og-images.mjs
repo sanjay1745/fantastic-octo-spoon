@@ -17,6 +17,8 @@ const pages = {
   memberships: { slot: 'gallery-floor', position: 'centre' },
   coaching: { slot: 'coaching-group', position: 'centre' },
   'personal-training': { slot: 'coaching-in-person', position: 'centre' },
+  // Coach pages (one per coach with a bio)
+  'coach-alan-smith': { slot: 'coach-alan-smith', position: 'north' },
   'the-gym': { slot: 'equipment', position: 'centre' },
   reviews: { slot: 'coaching-hero', position: 'centre' },
   about: { slot: 'gallery-mural', position: 'centre' },

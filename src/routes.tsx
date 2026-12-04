@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import { clubs, coachingTiers, personalTraining, teamLead } from './data/coaching'
-import { coaches } from './data/coaches'
+import { coaches, coachPath, personalTrainers } from './data/coaches'
 import { locations, primaryLocation } from './data/locations'
 import { legacyRedirects } from './data/redirects'
 import { seasonalPass } from './data/season'
 import { site } from './data/site'
 import About from './pages/About'
 import Coaching from './pages/Coaching'
+import CoachProfile from './pages/CoachProfile'
 import Home from './pages/Home'
 import LocationDetail from './pages/LocationDetail'
 import Locations from './pages/Locations'
@@ -20,6 +21,7 @@ import TheGym from './pages/TheGym'
 import { absoluteUrl } from './lib/url'
 import {
   breadcrumbJsonLd,
+  coachJsonLd,
   coachingJsonLd,
   healthClubJsonLd,
   membershipsJsonLd,
@@ -118,6 +120,37 @@ export const routes: AppRoute[] = [
     },
     element: <PersonalTraining />,
   },
+  // Coach pages: every coach with a bio (src/data/coaches.ts → profile)
+  ...coaches
+    .filter((c) => c.profile)
+    .map<AppRoute>((c) => {
+      const path = coachPath(c)!
+      const trainer = personalTrainers.includes(c)
+      return {
+        path,
+        meta: {
+          path,
+          title: `${c.name}, ${trainer ? 'Personal Trainer' : 'Coach'} in ${city}`,
+          description: c.profile!.summary,
+          image: `og/coach-${c.slug}.jpg`,
+          imageAlt: c.photo.alt,
+          jsonLd: [
+            breadcrumbJsonLd([
+              trainer ? ['Personal training', '/personal-training'] : ['Coaching', '/coaching'],
+              [c.name, path],
+            ]),
+            coachJsonLd(primaryLocation, {
+              name: c.name,
+              slug: c.slug,
+              headline: c.profile!.headline,
+              specialties: c.specialties,
+              image: c.photo.src && `${c.photo.src}-1200.webp`,
+            }),
+          ],
+        },
+        element: <CoachProfile coach={c} />,
+      }
+    }),
   {
     path: '/the-gym',
     label: 'The Gym',

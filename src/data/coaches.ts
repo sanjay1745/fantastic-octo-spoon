@@ -1,16 +1,32 @@
 import type { ImageSlot } from './media'
 
 /**
- * Coaching team. Each coach gets a profile card.
- * TODO(owner): roles, specialties, bios, certifications, photos and Instagram handles.
+ * Coaching team. Each coach gets a profile card; a coach with a `profile` (bio supplied by the coach)
+ * also gets a page at /coaches/<slug>.
+ * TODO(owner): bios for the rest of the team, certifications and Instagram handles.
  */
+
+/** A coach's own bio, in their words. Edits are limited to capitalization, spacing and typos. Never invent or reword. */
+export interface CoachProfile {
+  /** One line under the name, e.g. "NPC bodybuilder and hypertrophy coach" */
+  headline: string
+  /** Key facts, shown big: value + label */
+  highlights: { value: string; label: string }[]
+  /** Short pull quote (their words) */
+  quote?: string
+  /** Bio sections, each a heading and paragraphs */
+  sections: { title: string; body: string[] }[]
+  /** Page description for search results (about 150 characters) */
+  summary: string
+}
+
 export interface Coach {
   slug: string
   name: string
   role: string
   specialties: string[]
-  bio: string
   certifications: string[]
+  profile?: CoachProfile
   instagram?: string
   /** Which locations they coach at (slugs) */
   locations: string[]
@@ -27,16 +43,63 @@ const portrait = (slug: string, name: string, hasPhoto: boolean, focus = '50% 30
   aspect: '4 / 5',
 })
 
-const coach = (slug: string, name: string, hasPhoto = false, focus?: string): Coach => ({
+const coach = (slug: string, name: string, hasPhoto = false, focus?: string, extra?: Partial<Coach>): Coach => ({
   slug,
   name,
   role: 'Coach',
   specialties: [],
-  bio: '',
   certifications: [],
   locations: ['roseville'],
   photo: portrait(slug, name, hasPhoto, focus),
+  ...extra,
 })
+
+const alanSmith: Partial<Coach> = {
+  specialties: ['Hypertrophy', 'Contest prep', 'Lifestyle physique coaching', 'Macro tracking'],
+  profile: {
+    headline: 'NPC bodybuilding athlete and hypertrophy coach',
+    highlights: [
+      { value: '10+', label: 'years in the fitness industry' },
+      { value: '9', label: 'Classic Physique shows, nationally qualified at every one' },
+      { value: '2026', label: 'Overall winner, Center Podium Motherlode' },
+    ],
+    quote: 'Motivation is temporary, but structure and execution deliver undeniable results.',
+    sections: [
+      {
+        title: 'Intro & accolades',
+        body: [
+          'With over 10 years of experience in the fitness industry, I am a competitive NPC bodybuilding athlete and hypertrophy coach here at Stoik. I have competed in the Classic Physique division across nine different shows, earning a national qualification at every single one. Most recently, in 2026, I won the Overall title at the Center Podium Motherlode and placed 1st in the Light Heavyweight Bodybuilding division. Through my own extensive experience on stage and my time working alongside elite mentors and pros, I have dedicated myself to mastering the science and execution of physique development.',
+        ],
+      },
+      {
+        title: 'Why I coach',
+        body: [
+          'I coach because I am passionate about taking the guesswork out of the process for others. Having experienced the transformative power of elite-level coaching firsthand, I want to pay that forward. Whether I am dialing in a competitor for peak week or helping a lifestyle client reshape their physique, there is nothing more rewarding than guiding someone through a structured protocol and watching them realize exactly what they are capable of achieving.',
+        ],
+      },
+      {
+        title: 'Philosophy & mindset',
+        body: [
+          'My training philosophy comes down to one core concept: Built on Discipline. Motivation is temporary, but structure and execution deliver undeniable results. I believe in controlling the variables, from precise macronutrient tracking to executing structured 4-to-6 day splits focused on heavy compound movements. When you commit to the daily work and refuse to let emotion dictate your effort, success becomes inevitable.',
+        ],
+      },
+      {
+        title: 'What clients take away',
+        body: [
+          'I want every client I work with to walk away with a profound sense of self-mastery. The physical changes are the visible reward, but the ultimate goal is for the mental toughness, autonomy, and resilience they build on the gym floor to elevate every other aspect of their life.',
+        ],
+      },
+      {
+        title: 'What Stoik means to me',
+        body: [
+          "To me, Stoik is more than just a facility; it is a standard of excellence. It represents an environment where excuses don't exist, where you are surrounded by a community that expects your best, and where true resilience is cultivated every single day.",
+        ],
+      },
+    ],
+    summary:
+      'Alan Smith is an NPC bodybuilding athlete and hypertrophy coach at Stoik Gym in Roseville, CA, coaching competitors and lifestyle clients one-on-one.',
+  },
+}
 
 export const coaches: Coach[] = [
   coach('cinthia-beltran', 'Cinthia Beltran', true, '40% 30%'),
@@ -46,9 +109,12 @@ export const coaches: Coach[] = [
   coach('logan-frushour', 'Logan Frushour', true, '58% 32%'),
   coach('tyler-brey', 'Tyler Brey', true),
   coach('kevin-zaragoza', 'Kevin Zaragoza', true, '50% 50%'),
-  coach('alan-smith', 'Alan Smith', true, '50% 50%'),
+  coach('alan-smith', 'Alan Smith', true, '50% 50%', alanSmith),
 ]
 
 /** Coaches who take one-on-one personal training clients (shown on /personal-training) */
 const personalTrainerSlugs = ['cinthia-beltran', 'logan-frushour', 'alan-smith']
 export const personalTrainers = coaches.filter((c) => personalTrainerSlugs.includes(c.slug))
+
+/** Coaches with a bio get a page at /coaches/<slug> */
+export const coachPath = (c: Coach) => (c.profile ? `/coaches/${c.slug}` : null)

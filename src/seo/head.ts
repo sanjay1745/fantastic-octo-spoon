@@ -174,6 +174,21 @@ export function personalTrainingJsonLd(l: Location, description: string): object
   }
 }
 
+/** A coach's profile page: the coach as a Person working at the gym. */
+export function coachJsonLd(l: Location, c: { name: string; slug: string; headline: string; specialties: string[]; image: string | null }): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: c.name,
+    jobTitle: 'Personal trainer',
+    description: c.headline,
+    knowsAbout: c.specialties,
+    worksFor: gymRef(l),
+    url: absoluteUrl(`/coaches/${c.slug}`),
+    ...(c.image ? { image: ogImageUrl({ image: c.image }) } : {}),
+  }
+}
+
 /** Membership and pass prices (regular prices from data), as an offer catalog for the gym. */
 export function membershipsJsonLd(l: Location, plans: { name: string; price: number; cadence: 'month' | 'once'; summary: string }[]): object {
   return {
