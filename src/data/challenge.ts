@@ -14,9 +14,9 @@ export const challenge = {
   /**
    * GoHighLevel inbound webhook (Automation → Workflows → trigger "Inbound Webhook").
    * The workflow creates/updates the contact, tags it and sends the confirmations.
-   * While null, the form shows an error instead of submitting.
+   * Workflow "Challenge waitlist" in the Stoik Gym sub-account. While null, the form shows an error instead of submitting.
    */
-  waitlistWebhookUrl: null as string | null,
+  waitlistWebhookUrl: 'https://services.leadconnectorhq.com/hooks/5z0ify1F4eFFD2I2UOeB/webhook-trigger/36021990-7081-40c8-bc1c-0eeecf48d5e9' as string | null,
   lead: '42 days of personalized training, nutrition, coaching and accountability, built to help you lose body fat, gain muscle and build the consistency to make it last.',
   pillars: ['Train', 'Fuel', 'Recover', 'Connect', 'Grow'],
   includes: [
