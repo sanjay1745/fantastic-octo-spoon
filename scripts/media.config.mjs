@@ -73,6 +73,16 @@ export const images = {
   'coach-kevin-zaragoza-row': { file: '20260325SSM-29.jpg' },
   'coach-kevin-zaragoza-intro': { video: '20260401_kevin intro .mp4', t: 1 },
 
+  // Transformation Challenge page (/challenge): group photo, coaching photos, video poster (logo title card)
+  'challenge-group': { file: '20261114SSM-45.jpg' },
+  'challenge-hands-on': { file: '20261114SSM-14.jpg' },
+  'challenge-talk': { file: '20261114SSM-16.jpg' },
+  'challenge-stretch': { file: '20261114SSM-34.jpg' },
+  'challenge-cue': { file: '20261114SSM-35.jpg' },
+  'challenge-pulldown': { file: 'mike mendoza.jpg' },
+  'challenge-pushups': { file: 'group.jpg' },
+  'challenge-video': { video: 'STOIK TRANSFORMATION CHALLENGE WEBSITE VIDEO.mp4', t: 34 },
+
   // Full-bleed
   'final-cta': { file: 'WIDE GYM FLOOR.jpg' },
   // Coaching page closing banner: members and coaches gathered on the floor for a coaching session
@@ -99,4 +109,6 @@ export const loops = [
   { file: promoDrone, out: 'promo-drone-720x1280.mp4', vf: 'scale=720:-2', fps: '24000/1001', crf: 27, maxrate: '1500k' },
   // Coach intro videos (with sound, played on tap on the coach's page)
   { file: '20260401_kevin intro .mp4', out: 'coach-kevin-zaragoza-intro.mp4', vf: 'scale=720:-2', fps: '24000/1001', crf: 27, maxrate: '1600k', audio: true },
+  // Transformation Challenge film (2:45, captions burned in, with sound, played on tap)
+  { file: 'STOIK TRANSFORMATION CHALLENGE WEBSITE VIDEO.mp4', out: 'challenge-film-720.mp4', vf: 'scale=1280:-2', fps: '24000/1001', crf: 28, maxrate: '1500k', audio: true },
 ]

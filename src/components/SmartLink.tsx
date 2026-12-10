@@ -7,8 +7,15 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   children: ReactNode
 }
 
-/** Internal paths use the router; external URLs open in a new tab with an accessible hint. */
+/** Internal paths use the router; in-page anchors (#id) are plain links; external URLs open in a new tab with an accessible hint. */
 export default function SmartLink({ href, children, ...rest }: Props) {
+  if (href.startsWith('#')) {
+    return (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    )
+  }
   if (isExternal(href)) {
     const newTab = href.startsWith('http')
     return (

@@ -18,7 +18,7 @@ Marketing site for **Stoik Gym**, a premium boutique gym in Roseville, CA. Stati
   - Vector SVGs, extracted from the `.ai` files in `/logos`, live in `src/assets/brand/` (`wordmark.svg`, `icon.svg`, `emblem.svg`). They use `fill="currentColor"`. Render them with `<Logo variant=… />`.
   - Nav: `wordmark` · Footer / large brand moments: `emblem` (bolt + stacked wordmark) · Favicon / app icon: `icon` on a black square.
   - `npm run brand` regenerates `public/favicon.svg`, `public/apple-touch-icon.png`, `public/favicon-32.png`, `public/brand/icon-512.png` and `public/brand/og-default.jpg` from those SVGs.
-  - PNG-only for now: `TEAMSTOIK_LOGO_WHITE.png` (coaching contexts) and `Full Skelcore Logo (White).png` (equipment section).
+  - PNG-only for now: `TEAMSTOIK_LOGO_WHITE.png` (coaching contexts) and `Full Skelcore Logo (White).png` (equipment section), plus `STOIK CHALLENGE LOGO.png` (the 42-Day Challenge logo, /challenge hero).
 - **Copy tone:** direct, disciplined, premium. Short declarative lines. No hype words ("ultimate", "beast mode", "insane", "next level").
 
 ## Visual direction
