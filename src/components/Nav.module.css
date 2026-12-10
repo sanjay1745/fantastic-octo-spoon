@@ -132,12 +132,12 @@
 @media (min-width: 640px) {
   .tour { display: inline-flex; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .links { display: block; }
   .toggle, .menu { display: none; }
 }
-/* Seven links + two buttons: tighten link padding until there is room to spare */
-@media (min-width: 1100px) and (max-width: 1279px) {
+/* Eight links + two buttons: tighten link padding until there is room to spare */
+@media (min-width: 1200px) and (max-width: 1279px) {
   .link { padding-inline: var(--space-2); }
   .links ul { gap: 0; }
 }
@@ -155,4 +155,11 @@
 }
 @media (max-width: 479px) {
   .bow { width: 3.25rem; top: -1.2rem; left: -0.8rem; }
+}
+
+/* Long labels (e.g. "Transformation Challenge") use their short form until the bar has room */
+.labelShort { display: none; }
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .labelFull { display: none; }
+  .labelShort { display: inline; }
 }

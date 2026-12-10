@@ -4,12 +4,23 @@ import { formatAddressLines, formatHours, primaryLocation, telHref } from '../da
 import { season } from '../data/season'
 import { site } from '../data/site'
 import { joinHref, tourHref } from '../lib/cta'
-import { navRoutes } from '../routes'
+import { navRoutes, type NavItem } from '../routes'
 import Bow from './Bow'
 import Button from './Button'
 import Logo from './Logo'
 import styles from './Nav.module.css'
 import SeasonStrip from './SeasonStrip'
+
+/** Full label, or the short one on laptop-width bars (switched by CSS) */
+function NavLabel({ item }: { item: NavItem }) {
+  if (!item.shortLabel) return <>{item.label}</>
+  return (
+    <>
+      <span className={styles.labelFull}>{item.label}</span>
+      <span className={styles.labelShort}>{item.shortLabel}</span>
+    </>
+  )
+}
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
@@ -59,11 +70,11 @@ export default function Nav() {
               <li key={r.to}>
                 {r.external ? (
                   <a href={r.to} className={styles.link}>
-                    {r.label}
+                    <NavLabel item={r} />
                   </a>
                 ) : (
                   <NavLink to={r.to} className={styles.link}>
-                    {r.label}
+                    <NavLabel item={r} />
                   </NavLink>
                 )}
               </li>

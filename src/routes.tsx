@@ -36,6 +36,8 @@ export interface AppRoute {
   path: string
   /** Label used in navigation */
   label?: string
+  /** Shorter nav label for the desktop bar at laptop widths */
+  shortLabel?: string
   meta: PageMeta
   element: ReactNode
 }
@@ -249,6 +251,8 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/challenge',
+    label: 'Transformation Challenge',
+    shortLabel: 'Challenge',
     meta: {
       path: '/challenge',
       title: `42-Day Transformation Challenge Waitlist`,
@@ -300,15 +304,17 @@ export const notFoundMeta: PageMeta = {
 export interface NavItem {
   to: string
   label: string
+  /** Shorter label for the desktop bar when space is tight (laptop widths); the menu always shows `label` */
+  shortLabel?: string
   /** Off-site link (opens the URL directly instead of routing) */
   external?: boolean
 }
 
 /** Primary navigation, in order */
 export const navRoutes: NavItem[] = [
-  ...['/memberships', '/coaching', '/the-gym', '/reviews', '/about', '/locations']
+  ...['/memberships', '/coaching', '/challenge', '/the-gym', '/reviews', '/about', '/locations']
     .map((p) => routes.find((r) => r.path === p)!)
-    .map((r) => ({ to: r.path, label: r.label! })),
+    .map((r) => ({ to: r.path, label: r.label!, shortLabel: r.shortLabel })),
   { to: site.shopUrl, label: 'Shop', external: true },
 ]
 
