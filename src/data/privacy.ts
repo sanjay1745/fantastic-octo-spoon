@@ -1,3 +1,4 @@
+import { challenge } from './challenge'
 import { primaryLocation } from './locations'
 import { site } from './site'
 
@@ -19,7 +20,7 @@ export interface PolicySection {
 
 export const privacy = {
   /** Shown on the page as "Effective <date>" */
-  effective: 'December 1, 2026',
+  effective: 'December 10, 2026',
   intro: `This policy explains what information the ${site.name} website collects, how we use it, and the choices you have. It covers this website only. Memberships, bookings, payments and store orders are handled by the outside services listed below, which have their own privacy policies.`,
   sections: [
     {
@@ -29,6 +30,10 @@ export const privacy = {
         {
           label: 'Information you send us.',
           text: 'If you email or call us, we receive what you choose to share, such as your name, email address, phone number and message.',
+        },
+        {
+          label: 'Waitlist sign-ups.',
+          text: `If you join a waitlist on this site (such as the ${challenge.name}), we collect your name, email address and mobile phone number, whether you agreed to receive text messages, the wording you agreed to, and the time and page of your sign-up.`,
         },
         {
           label: 'Usage information.',
@@ -52,6 +57,7 @@ export const privacy = {
         { text: 'To understand how the site is used and improve it.' },
         { text: 'To measure how well our advertising works.' },
         { text: 'To respond when you contact us.' },
+        { text: 'To run waitlists you join: emailing you, and texting you if you agreed to texts, about that program and related offers.' },
       ],
     },
     {
@@ -69,10 +75,29 @@ export const privacy = {
       list: [
         { label: 'Tour bookings:', text: 'ClubLifePro.' },
         { label: 'Coaching consultation form:', text: 'Typeform.' },
+        { label: 'Waitlists, email and text messages:', text: 'HighLevel (LeadConnector), which stores waitlist sign-ups and sends our emails and texts on our behalf.' },
         { label: 'Membership sign-up and payments:', text: 'Peak Payment.' },
         { label: 'Apparel store:', text: 'Shopify, at stoikathletix.com.' },
         { label: 'Map and reviews:', text: 'Google Maps. The embedded map and Google reviews load from Google, which receives your IP address.' },
         { label: 'Social media:', text: 'Links to Instagram and TikTok open those services.' },
+      ],
+    },
+    {
+      id: 'sms',
+      title: 'Text messages and email',
+      body: [
+        `If you check the box to receive texts, ${site.name} will send recurring automated marketing and informational text messages about the program you signed up for and related offers to the mobile number you gave us. Consent to texts is not a condition of any purchase.`,
+      ],
+      list: [
+        { label: 'Frequency:', text: 'message frequency varies.' },
+        { label: 'Cost:', text: 'message and data rates may apply.' },
+        { label: 'Opt out:', text: 'reply STOP to any text to stop receiving them. You will get one message confirming you have opted out.' },
+        { label: 'Help:', text: `reply HELP, email ${site.email} or call ${primaryLocation.phone}.` },
+        { label: 'Carriers:', text: 'mobile carriers are not liable for delayed or undelivered messages.' },
+        { label: 'Email:', text: 'every marketing email includes an unsubscribe link.' },
+      ],
+      after: [
+        'We do not sell or rent your mobile number. No mobile information will be shared with third parties or affiliates for their marketing or promotional purposes. Text messaging opt-in data and consent are not shared with any third parties, except the service provider that sends our messages for us.',
       ],
     },
     {
@@ -93,7 +118,10 @@ export const privacy = {
     {
       id: 'retention',
       title: 'How long we keep information',
-      body: ['We keep information only as long as we need it for the purposes above. Messages you send us are kept as long as needed to help you and maintain our records.'],
+      body: [
+        'We keep information only as long as we need it for the purposes above. Messages you send us are kept as long as needed to help you and maintain our records.',
+        'Waitlist information is kept until you unsubscribe or ask us to delete it. A record of your text message consent or opt-out may be kept longer, as the law requires.',
+      ],
     },
     {
       id: 'children',

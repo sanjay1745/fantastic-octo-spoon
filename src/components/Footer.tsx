@@ -38,6 +38,9 @@ export default function Footer() {
                 <Link to="/personal-training">Personal Training</Link>
               </li>
               <li>
+                <Link to="/challenge">42-Day Challenge</Link>
+              </li>
+              <li>
                 <Link to="/contact">Contact</Link>
               </li>
             </ul>

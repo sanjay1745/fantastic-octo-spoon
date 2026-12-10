@@ -26,8 +26,11 @@ let started = false
 
 const optedOut = () => (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
 
-/** Clicks that count as a Google Ads "Website lead" conversion. The sign-up itself happens off-site, so the click is the conversion. */
-const LEAD_EVENTS = new Set(['tour_click', 'join_click', 'consult_click'])
+/**
+ * Events that count as a Google Ads "Website lead" conversion. For tours, joins and consultations the sign-up happens
+ * off-site, so the click is the conversion; `waitlist_signup` is a completed form on this site (/challenge).
+ */
+const LEAD_EVENTS = new Set(['tour_click', 'join_click', 'consult_click', 'waitlist_signup'])
 
 /** Send a named event (no-op until analytics is configured). Lead clicks also report a Google Ads conversion. */
 export function track(event: string, params: Params = {}) {

@@ -6,6 +6,7 @@ import { legacyRedirects } from './data/redirects'
 import { seasonalPass } from './data/season'
 import { site } from './data/site'
 import About from './pages/About'
+import Challenge from './pages/Challenge'
 import Coaching from './pages/Coaching'
 import CoachProfile from './pages/CoachProfile'
 import Home from './pages/Home'
@@ -245,6 +246,18 @@ export const routes: AppRoute[] = [
       jsonLd: [crumb('Book a Free Tour', '/contact')],
     },
     element: <Stub eyebrow="Contact" title="Book a free tour." />,
+  },
+  {
+    path: '/challenge',
+    meta: {
+      path: '/challenge',
+      title: `42-Day Transformation Challenge Waitlist`,
+      description: `Join the waitlist for the 42-Day ${site.shortName} Transformation Challenge: personalized training, nutrition, coaching and accountability with Team Stoik. Hear first when registration opens.`,
+      image: 'og/challenge.jpg',
+      imageAlt: `Team Stoik coaches and members at ${site.name}`,
+      jsonLd: [crumb('Transformation Challenge', '/challenge')],
+    },
+    element: <Challenge />,
   },
   {
     path: '/privacy',
