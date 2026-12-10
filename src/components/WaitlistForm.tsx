@@ -79,9 +79,9 @@ export default function WaitlistForm() {
   if (status === 'done') {
     return (
       <div ref={doneRef} tabIndex={-1} className={styles.done} role="status">
-        <p className={styles.doneTitle}>You're on the list.</p>
+        <p className={styles.doneTitle}>Thank you.</p>
         <p className="muted">
-          We'll {smsOk ? 'text and email' : 'email'} you as soon as registration opens for the next {challenge.shortName}.
+          You'll be the first to know when registration opens for the next {challenge.shortName}.
         </p>
       </div>
     )

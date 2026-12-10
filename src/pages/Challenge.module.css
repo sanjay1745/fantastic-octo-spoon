@@ -82,3 +82,7 @@
   .copy { padding-top: var(--space-6); }
   .includes { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* After sign-up, the thank-you message replaces the card heading. */
+.card:has([role='status']) .cardTitle,
+.card:has([role='status']) .cardLead { display: none; }
