@@ -11,7 +11,7 @@ const delay = (i: number) => ({ ['--reveal-delay' as string]: `${i * 80}ms` })
 
 /** Waitlist landing page for the 42-Day Stoik Transformation Challenge: the offer and the form, the film, what's included, the community. */
 export default function Challenge() {
-  const { film, logo } = challenge
+  const { film, logo, levels, membershipOffer } = challenge
   return (
     <>
       <section className={styles.hero} aria-labelledby="challenge-title">
@@ -45,6 +45,7 @@ export default function Challenge() {
           <div id="waitlist" className={styles.card}>
             <h2 className={styles.cardTitle}>Be first in line.</h2>
             <p className={styles.cardLead}>Registration opens {challenge.registrationOpens.label}. Join the waitlist and hear the moment it does.</p>
+            <p className={styles.offer}>{membershipOffer.callout}</p>
             <WaitlistForm />
           </div>
         </div>
@@ -56,28 +57,55 @@ export default function Challenge() {
             eyebrow="Levels"
             id="challenge-levels-title"
             title="Choose your level."
-            lead="Every level is the full 42-day challenge. Each one adds more coaching to the level below it."
+            lead="Every level is the full 42-day challenge. Each one adds more coaching, from Foundation up to one-on-one with Jeremy."
           />
-          <ol role="list" className={styles.levels}>
-            {challenge.levels.map((l, i) => (
-              <li key={l.id} className={styles.level} data-top={i === 0 ? '' : undefined} data-perk={l.perk ? '' : undefined} data-reveal>
-                <div className={styles.levelHead}>
-                  <h3 className={styles.levelName}>{l.name}</h3>
-                  {l.badge && <span className={styles.badge}>{l.badge}</span>}
-                </div>
-                <div className={styles.levelBody}>
-                  <p className={styles.levelHeadline}>{l.headline}</p>
-                  <p className="muted">{l.body}</p>
-                  {l.perk && (
-                    <p className={styles.perk}>
-                      <strong>{l.perkTitle}.</strong> {l.perk}
-                    </p>
-                  )}
-                  <p className={styles.adds}>{l.adds ?? 'Where every level starts'}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          {/* Comparison: most (left) to least (right). Scrolls sideways on phones with the feature column pinned. */}
+          <div className={styles.compareWrap} role="region" aria-labelledby="challenge-levels-title" tabIndex={0}>
+            <table className={styles.compare}>
+              <caption className="visually-hidden">What each challenge level includes, from the most to the least</caption>
+              <thead>
+                <tr>
+                  <td className={styles.corner} />
+                  {levels.map((l, i) => (
+                    <th key={l.id} scope="col" className={styles.levelCol} data-top={i === 0 ? '' : undefined}>
+                      {l.badge && <span className={styles.badge}>{l.badge}</span>}
+                      <span className={styles.levelName}>{l.name}</span>
+                      <span className={styles.levelHeadline}>{l.headline}</span>
+                      {l.perk && <span className={styles.perk}>{l.perk}</span>}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {challenge.features.map((f) => {
+                  const upTo = levels.findIndex((l) => l.id === f.from)
+                  return (
+                    <tr key={f.label}>
+                      <th scope="row" className={styles.feature}>
+                        {f.label}
+                      </th>
+                      {levels.map((l, i) => (
+                        <td key={l.id} className={styles.cell} data-top={i === 0 ? '' : undefined}>
+                          {i <= upTo ? (
+                            <svg className={styles.check} viewBox="0 0 20 20" role="img" aria-label="Included">
+                              <path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          ) : (
+                            <span className={styles.none} role="img" aria-label="Not included">
+                              –
+                            </span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className={styles.swipe} aria-hidden="true">
+            Swipe to compare →
+          </p>
         </div>
       </section>
 
@@ -137,6 +165,7 @@ export default function Challenge() {
             <p className={styles.questions}>
               Questions? Call <a href={telHref(primaryLocation.phone)}>{primaryLocation.phone}</a>.
             </p>
+            <p className={styles.footnote}>{membershipOffer.footnote}</p>
           </div>
         </div>
       </section>

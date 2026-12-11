@@ -116,51 +116,98 @@
   font-size: 1.125rem;
 }
 
-/* Levels: highest first, stacked */
-.levels { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
-.level {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-5);
+/* Level comparison: most (left) to least (right) */
+.compareWrap {
+  overflow-x: auto;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  overscroll-behavior-x: contain;
 }
-.level[data-top] {
-  border-color: transparent;
-  background:
-    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-    var(--color-silver-gradient) border-box;
+.compareWrap:focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; }
+.compare { width: 100%; min-width: 46rem; border-collapse: collapse; }
+.compare th, .compare td { padding: var(--space-3) var(--space-3); border-bottom: 1px solid var(--color-line); }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+
+/* Pinned first column (feature names) */
+.corner, .feature {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 8.5rem;
+  background: var(--color-surface);
+  box-shadow: 1px 0 0 var(--color-line);
 }
-.levelHead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.feature { text-align: left; font-size: 0.8125rem; line-height: 1.35; font-weight: 500; color: var(--color-text-muted); }
+
+.levelCol {
+  position: relative;
+  vertical-align: top;
+  text-align: center;
+}
+.compare .levelCol { padding-block: 2.75rem var(--space-4); }
+.levelCol > span { display: block; }
 .levelName {
   font-family: var(--font-display);
   font-stretch: var(--font-display-stretch);
   font-weight: 800;
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-  line-height: 1;
+  font-size: 1rem;
+  line-height: 1.1;
 }
+.levelHeadline { margin-top: var(--space-2); font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); }
+/* Sits above the name so every level name lines up */
 .badge {
-  padding: 0.2rem 0.7rem;
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.15rem 0.6rem;
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
+  font-size: 0.6875rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--color-silver);
 }
-.levelBody { display: grid; gap: var(--space-2); align-content: start; }
-.levelHeadline { font-weight: 600; font-size: 1.0625rem; }
 .perk {
-  margin-top: var(--space-1);
+  margin-top: var(--space-3);
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgb(225 37 27 / 0.55);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+/* The top level's column is outlined in silver */
+.levelCol[data-top], .cell[data-top] { background: rgb(255 255 255 / 0.035); }
+.levelCol[data-top] { box-shadow: inset 0 2px 0 var(--color-silver); }
+
+.cell { text-align: center; }
+.check { display: block; width: 1.25rem; height: 1.25rem; margin-inline: auto; color: var(--color-text); }
+.none { color: var(--color-text-dim); }
+
+.swipe { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-text-dim); }
+@media (min-width: 900px) {
+  .swipe { display: none; }
+  .compare { min-width: 0; table-layout: fixed; }
+  .corner, .feature { width: 15rem; }
+  .compare th, .compare td { padding-inline: var(--space-4); }
+  .levelName { font-size: 1.2rem; }
+}
+
+/* Offer under the form heading */
+.offer {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-5);
   padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--color-red);
   border-radius: var(--radius-sm);
-  background: rgb(255 255 255 / 0.04);
+  background: rgb(255 255 255 / 0.05);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
-.perk strong { color: var(--color-text); }
-.adds { font-size: var(--text-sm); color: var(--color-text-dim); }
+.card:has([role='status']) .offer { display: none; }
 
-@media (min-width: 800px) {
-  .level { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6); }
-  .levelHead { flex-direction: column; align-items: flex-start; }
-}
+.footnote { font-size: var(--text-sm); color: var(--color-text-dim); }
