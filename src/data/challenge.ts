@@ -63,12 +63,12 @@ export const challenge = {
     { id: 'elite', name: 'Elite', headline: 'Video form checks' },
     { id: 'ascend', name: 'Ascend', headline: 'Weekly 1:1 coach check-ins', badge: 'Most popular' },
     { id: 'discipline', name: 'Discipline', headline: 'Personalized training + mobility' },
-    { id: 'foundation', name: 'Foundation', headline: 'The complete 42-day challenge' },
+    { id: 'foundation', name: 'Foundation', headline: 'Custom nutrition guide and access to our private community' },
   ] as ChallengeLevel[],
   /** Comparison rows, from what every level gets to what only the top level gets */
   features: [
     { label: 'Weekly live group trainings', from: 'foundation' },
-    { label: 'Comprehensive nutrition guide', from: 'foundation' },
+    { label: 'Custom nutrition guide', from: 'foundation' },
     { label: 'Private coaching community', from: 'foundation' },
     { label: 'Recipes, meal prep and grocery guides', from: 'foundation' },
     { label: 'Personalized training + mobility plan', from: 'discipline' },
