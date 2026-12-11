@@ -15,6 +15,9 @@ export interface ChallengeFeature {
   from: string
 }
 
+/** How many members (Discipline and above) get the free 6-week membership */
+const OFFER_SPOTS = 40
+
 const photo = (slot: string, alt: string, focus?: string): ImageSlot => ({
   kind: 'image',
   src: `media/${slot}`,
@@ -77,11 +80,12 @@ export const challenge = {
   ] as ChallengeFeature[],
   /** Launch offer for Discipline and above. Shown under the form heading, with the footnote at the bottom of the page. */
   membershipOffer: {
+    spots: OFFER_SPOTS,
     /** Lowest level that qualifies; every level above it does too */
     from: 'discipline',
     /** Tag on each qualifying level in the comparison */
-    tag: 'First 50: free 6-week gym access*',
-    callout: `The first 50 members at the Discipline level and above get free 6-week access to ${site.name}.*`,
+    tag: `First ${OFFER_SPOTS}: free 6-week gym access*`,
+    callout: `The first ${OFFER_SPOTS} members at the Discipline level and above get free 6-week access to ${site.name}.*`,
     footnote: `*The free 6-week membership is only available to new members.`,
   },
   /** Hero background: members and coaches on the Stoik Gym floor */

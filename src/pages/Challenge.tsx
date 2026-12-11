@@ -123,7 +123,7 @@ export default function Challenge() {
           </p>
           <div className={styles.earlyCta}>
             <p>
-              <strong>The first 50 spots go fast.</strong> {challenge.earlyAccess.line}
+              <strong>The first {membershipOffer.spots} spots go fast.</strong> {challenge.earlyAccess.line}
             </p>
             <Button href="#waitlist" variant="light" arrow>
               Get early access
