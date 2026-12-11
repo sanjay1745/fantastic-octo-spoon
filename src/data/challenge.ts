@@ -33,7 +33,7 @@ export const challenge = {
   /** Full program site (registration and checkout) */
   url: 'https://stoikchallenge.com/',
   /** Next round's registration opening (Pacific time). Drives the announcement in the strip above the nav (strip.ts). */
-  registrationOpens: { at: '2026-12-13T12:00:00-08:00', label: 'December 13 at noon', short: 'Dec 13 at noon' },
+  registrationOpens: { at: '2026-12-13T12:00:00-08:00', label: 'December 13 at 12 PM PST', short: 'Dec 13, 12 PM PST' },
   /** First day of the next round */
   starts: { at: '2027-01-11', label: 'January 11' },
   /**
