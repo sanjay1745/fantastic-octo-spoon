@@ -81,7 +81,7 @@ export default function WaitlistForm() {
       <div ref={doneRef} tabIndex={-1} className={styles.done} role="status">
         <p className={styles.doneTitle}>Thank you.</p>
         <p className="muted">
-          You'll be the first to know when registration opens for the next {challenge.shortName}.
+          You'll get the registration link a few hours before it opens to everyone on {challenge.registrationOpens.label}.
         </p>
       </div>
     )

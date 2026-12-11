@@ -189,3 +189,22 @@
 .card:has([role='status']) .offer { display: none; }
 
 .footnote { font-size: var(--text-sm); color: var(--color-text-dim); }
+
+/* Waitlist early access: highlighted date chip and the prompt after the level comparison */
+.dates > .dateEarly { border-color: rgb(225 37 27 / 0.6); }
+.earlyCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-red);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.earlyCta p { max-width: 40rem; color: var(--color-text-muted); }
+.earlyCta strong { color: var(--color-text); }
+.cardLead strong { color: var(--color-text); font-weight: 600; }

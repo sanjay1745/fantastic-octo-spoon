@@ -20,8 +20,8 @@ export interface StripMessage {
 const announcements: StripMessage[] = [
   {
     id: 'challenge-registration',
-    text: `Registration for the next ${challenge.name} opens ${challenge.registrationOpens.label}.`,
-    short: `Challenge registration opens ${challenge.registrationOpens.short}`,
+    text: `Registration for the next ${challenge.name} opens ${challenge.registrationOpens.label}. Waitlist members get in a few hours early.`,
+    short: 'Challenge waitlist: register a few hours early',
     cta: { href: '/challenge', label: 'Join the waitlist' },
     until: challenge.registrationOpens.at,
   },

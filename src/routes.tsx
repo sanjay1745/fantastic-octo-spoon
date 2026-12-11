@@ -257,7 +257,7 @@ export const routes: AppRoute[] = [
     meta: {
       path: '/challenge',
       title: `42-Day Transformation Challenge Waitlist`,
-      description: `Join the waitlist for the 42-Day ${site.shortName} Transformation Challenge: training, nutrition, coaching and accountability with Team Stoik. Registration opens ${challenge.registrationOpens.label}; the challenge begins ${challenge.starts.label}.`,
+      description: `Join the waitlist for the 42-Day ${site.shortName} Transformation Challenge and get the registration link a few hours early. Registration opens ${challenge.registrationOpens.label}; the challenge begins ${challenge.starts.label}.`,
       image: 'og/challenge.jpg',
       imageAlt: `Team Stoik coaches and members at ${site.name}`,
       jsonLd: [crumb('Transformation Challenge', '/challenge')],

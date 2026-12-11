@@ -30,6 +30,10 @@ export default function Challenge() {
                 <dt>Registration opens</dt>
                 <dd>{challenge.registrationOpens.label}</dd>
               </div>
+              <div className={styles.dateEarly}>
+                <dt>Waitlist members</dt>
+                <dd>Register early</dd>
+              </div>
               <div>
                 <dt>Challenge begins</dt>
                 <dd>{challenge.starts.label}</dd>
@@ -45,7 +49,9 @@ export default function Challenge() {
 
           <div id="waitlist" className={styles.card}>
             <h2 className={styles.cardTitle}>Be first in line.</h2>
-            <p className={styles.cardLead}>Registration opens {challenge.registrationOpens.label}. Join the waitlist and hear the moment it does.</p>
+            <p className={styles.cardLead}>
+              Registration opens {challenge.registrationOpens.label}. <strong>Waitlist members get the link a few hours early.</strong>
+            </p>
             <p className={styles.offer}>{membershipOffer.callout}</p>
             <WaitlistForm />
           </div>
@@ -115,6 +121,14 @@ export default function Challenge() {
           <p className={styles.swipe} aria-hidden="true">
             Swipe to compare →
           </p>
+          <div className={styles.earlyCta}>
+            <p>
+              <strong>The first 50 spots go fast.</strong> {challenge.earlyAccess.line}
+            </p>
+            <Button href="#waitlist" variant="light" arrow>
+              Get early access
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -152,7 +166,7 @@ export default function Challenge() {
           </div>
           <div className={styles.closing}>
             <Button href="#waitlist" variant="light" size="lg" arrow>
-              Join the waitlist
+              Join the waitlist for early access
             </Button>
             <p className={styles.questions}>
               Questions? Call <a href={telHref(primaryLocation.phone)}>{primaryLocation.phone}</a>.

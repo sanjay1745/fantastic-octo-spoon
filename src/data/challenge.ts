@@ -36,6 +36,10 @@ export const challenge = {
   url: 'https://stoikchallenge.com/',
   /** Next round's registration opening (Pacific time). Drives the announcement in the strip above the nav (strip.ts). */
   registrationOpens: { at: '2026-12-13T12:00:00-08:00', label: 'December 13 at 12 PM PST', short: 'Dec 13, 12 PM PST' },
+  /** The waitlist incentive: the registration link goes to waitlist members a few hours before it opens to everyone (sent by the GHL workflow) */
+  earlyAccess: {
+    line: 'Waitlist members get the registration link a few hours before it opens to everyone.',
+  },
   /** First day of the next round */
   starts: { at: '2027-01-11', label: 'January 11' },
   /**
