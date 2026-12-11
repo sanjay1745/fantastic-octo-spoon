@@ -55,17 +55,16 @@ export const challenge = {
   pillars: ['Train', 'Fuel', 'Recover', 'Connect', 'Grow'],
   /**
    * Levels, highest first (the comparison table reads left to right, most to least).
-   * Each includes everything in the levels below it. From stoikchallenge.com, plus the one-on-one level with Jeremy.
+   * Each includes everything in the levels below it. From stoikchallenge.com.
    * No prices on this site: pricing is on stoikchallenge.com at registration.
    */
   levels: [
-    { id: 'jeremy', name: 'One-on-One with Jeremy', headline: `Coached by ${site.founder.name}` },
     { id: 'elite', name: 'Elite', headline: 'Video form checks' },
     { id: 'ascend', name: 'Ascend', headline: 'Weekly 1:1 coach check-ins', badge: 'Most popular' },
     { id: 'discipline', name: 'Discipline', headline: 'Personalized training + mobility' },
     { id: 'foundation', name: 'Foundation', headline: 'Custom nutrition guide and access to our private community' },
   ] as ChallengeLevel[],
-  /** Comparison rows, from what every level gets to what only the top level gets */
+  /** Comparison rows, from what every level gets to what only Elite gets */
   features: [
     { label: 'Weekly live group trainings', from: 'foundation' },
     { label: 'Custom nutrition guide', from: 'foundation' },
@@ -75,8 +74,6 @@ export const challenge = {
     { label: 'Expert trainer videos', from: 'discipline' },
     { label: 'Weekly 1:1 coach check-ins', from: 'ascend' },
     { label: 'Video form checks', from: 'elite' },
-    { label: `Weekly one-on-one call with ${site.founder.name.split(' ')[0]}`, from: 'jeremy' },
-    { label: `Direct access to DM ${site.founder.name.split(' ')[0]} in Mighty`, from: 'jeremy' },
   ] as ChallengeFeature[],
   /** Launch offer for Discipline and above. Shown under the form heading, with the footnote at the bottom of the page. */
   membershipOffer: {

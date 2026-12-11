@@ -64,7 +64,7 @@ export default function Challenge() {
             eyebrow="Levels"
             id="challenge-levels-title"
             title="Choose your level."
-            lead="Every level is the full 42-day challenge. Each one adds more coaching, from Foundation up to one-on-one with Jeremy."
+            lead="Every level is the full 42-day challenge. Each one adds more coaching, from Foundation up to Elite."
           />
           {/* Comparison: most (left) to least (right). Scrolls sideways on phones with the feature column pinned. */}
           <div className={styles.compareWrap} role="region" aria-labelledby="challenge-levels-title" tabIndex={0}>
