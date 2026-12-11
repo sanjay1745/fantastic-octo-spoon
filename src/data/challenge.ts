@@ -46,13 +46,6 @@ export const challenge = {
   waitlistWebhookUrl: 'https://services.leadconnectorhq.com/hooks/5z0ify1F4eFFD2I2UOeB/webhook-trigger/36021990-7081-40c8-bc1c-0eeecf48d5e9' as string | null,
   lead: '42 days of personalized training, nutrition, coaching and accountability, built to help you lose body fat, gain muscle and build the consistency to make it last.',
   pillars: ['Train', 'Fuel', 'Recover', 'Connect', 'Grow'],
-  includes: [
-    { title: 'Weekly live coaching', body: 'Six live virtual group trainings with Team Stoik coaches, one every week.' },
-    { title: 'Your nutrition plan', body: 'A personalized transformation nutrition plan built around your goal.' },
-    { title: 'Six-week training plans', body: 'Three different six-week workout programs to choose from.' },
-    { title: 'Resources', body: 'Recipe guides, meal prep tips, grocery planners and fast food cheat sheets.' },
-    { title: 'A private community', body: 'A coaching community just for challenge members, for the full 42 days.' },
-  ],
   /**
    * Levels, highest first (the comparison table reads left to right, most to least).
    * Each includes everything in the levels below it. From stoikchallenge.com, plus the one-on-one level with Jeremy.

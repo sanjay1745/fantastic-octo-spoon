@@ -46,26 +46,6 @@
 }
 .cardLead { margin: var(--space-2) 0 var(--space-5); color: var(--color-text-muted); }
 
-.includes { display: grid; gap: var(--space-4); }
-.include {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  padding: var(--space-6) var(--space-5);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-.num {
-  font-family: var(--font-display);
-  font-stretch: var(--font-display-stretch);
-  font-weight: 800;
-  font-size: 1.5rem;
-  background: var(--color-silver-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .questions { color: var(--color-text-muted); }
 .questions a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -85,14 +65,10 @@
 .photo { border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
 .closing { display: grid; justify-items: start; gap: var(--space-4); margin-top: var(--space-7); }
 
-@media (min-width: 700px) {
-  .includes { grid-template-columns: repeat(2, 1fr); }
-}
 @media (min-width: 1000px) {
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
   .heroGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: var(--space-8); }
   .copy { padding-top: var(--space-6); }
-  .includes { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* After sign-up, the thank-you message replaces the card heading. */

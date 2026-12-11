@@ -9,7 +9,7 @@ import styles from './Challenge.module.css'
 
 const delay = (i: number) => ({ ['--reveal-delay' as string]: `${i * 80}ms` })
 
-/** Waitlist landing page for the 42-Day Stoik Transformation Challenge: the offer and the form, the film, what's included, the community. */
+/** Waitlist landing page for the 42-Day Stoik Transformation Challenge: the offer and the form, the levels, the film, the community. */
 export default function Challenge() {
   const { film, logo, levels, membershipOffer } = challenge
   const offerUpTo = levels.findIndex((l) => l.id === membershipOffer.from)
@@ -139,23 +139,6 @@ export default function Challenge() {
           </div>
         </section>
       )}
-
-      <section className={`section ${styles.ruled}`} aria-labelledby="challenge-includes-title">
-        <div className="container">
-          <SectionHeader eyebrow="Every level" id="challenge-includes-title" title="Six weeks. Everything you need." />
-          <ul role="list" className={styles.includes}>
-            {challenge.includes.map((item, i) => (
-              <li key={item.title} className={styles.include} data-reveal style={delay(i)}>
-                <span className={styles.num} aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="h4">{item.title}</h3>
-                <p className="muted">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section className={`section ${styles.ruled}`} aria-labelledby="challenge-community-title">
         <div className="container">
