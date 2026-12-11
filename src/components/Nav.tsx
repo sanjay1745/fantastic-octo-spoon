@@ -10,6 +10,7 @@ import Button from './Button'
 import Logo from './Logo'
 import styles from './Nav.module.css'
 import SeasonStrip from './SeasonStrip'
+import { stripMessages } from '../data/strip'
 
 /** Full label, or the short one on laptop-width bars (switched by CSS) */
 function NavLabel({ item }: { item: NavItem }) {
@@ -57,7 +58,7 @@ export default function Nav() {
 
   return (
     <header className={styles.nav} data-scrolled={scrolled || open ? '' : undefined}>
-      {season && <SeasonStrip season={season} />}
+      {stripMessages.length > 0 && <SeasonStrip messages={stripMessages} season={season?.id} />}
       <div className={styles.bar}>
         {season && <Bow className={styles.bow} />}
         <Link to="/" className={styles.brand} aria-label={`${site.name} home`}>

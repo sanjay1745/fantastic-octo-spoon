@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { clubs, coachingTiers, personalTraining, teamLead } from './data/coaching'
+import { challenge } from './data/challenge'
 import { coaches, coachPath, personalTrainers } from './data/coaches'
 import { locations, primaryLocation } from './data/locations'
 import { legacyRedirects } from './data/redirects'
@@ -256,7 +257,7 @@ export const routes: AppRoute[] = [
     meta: {
       path: '/challenge',
       title: `42-Day Transformation Challenge Waitlist`,
-      description: `Join the waitlist for the 42-Day ${site.shortName} Transformation Challenge: personalized training, nutrition, coaching and accountability with Team Stoik. Hear first when registration opens.`,
+      description: `Join the waitlist for the 42-Day ${site.shortName} Transformation Challenge: training, nutrition, coaching and accountability with Team Stoik. Registration opens ${challenge.registrationOpens.label}; the challenge begins ${challenge.starts.label}.`,
       image: 'og/challenge.jpg',
       imageAlt: `Team Stoik coaches and members at ${site.name}`,
       jsonLd: [crumb('Transformation Challenge', '/challenge')],

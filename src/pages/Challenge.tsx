@@ -19,11 +19,21 @@ export default function Challenge() {
         <div className={styles.overlay} aria-hidden="true" />
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.copy} data-reveal>
-            <Eyebrow>Waitlist · Next round</Eyebrow>
+            <Eyebrow>Next round · Starts {challenge.starts.label}</Eyebrow>
             {/* The official challenge logo is the page title; its alt text carries the name */}
             <h1 id="challenge-title" className={styles.logoTitle}>
               <img src={asset(logo.src)} width={logo.width} height={logo.height} alt={challenge.name} fetchPriority="high" />
             </h1>
+            <dl className={styles.dates}>
+              <div>
+                <dt>Registration opens</dt>
+                <dd>{challenge.registrationOpens.label}</dd>
+              </div>
+              <div>
+                <dt>Challenge begins</dt>
+                <dd>{challenge.starts.label}</dd>
+              </div>
+            </dl>
             <p className="lead">{challenge.lead}</p>
             <ul role="list" className={styles.pillars} aria-label="The five pillars">
               {challenge.pillars.map((p) => (
@@ -34,9 +44,40 @@ export default function Challenge() {
 
           <div id="waitlist" className={styles.card}>
             <h2 className={styles.cardTitle}>Be first in line.</h2>
-            <p className={styles.cardLead}>Join the waitlist and hear first when registration opens for the next round.</p>
+            <p className={styles.cardLead}>Registration opens {challenge.registrationOpens.label}. Join the waitlist and hear the moment it does.</p>
             <WaitlistForm />
           </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="challenge-levels-title">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Levels"
+            id="challenge-levels-title"
+            title="Choose your level."
+            lead="Every level is the full 42-day challenge. Each one adds more coaching to the level below it."
+          />
+          <ol role="list" className={styles.levels}>
+            {challenge.levels.map((l, i) => (
+              <li key={l.id} className={styles.level} data-top={i === 0 ? '' : undefined} data-perk={l.perk ? '' : undefined} data-reveal>
+                <div className={styles.levelHead}>
+                  <h3 className={styles.levelName}>{l.name}</h3>
+                  {l.badge && <span className={styles.badge}>{l.badge}</span>}
+                </div>
+                <div className={styles.levelBody}>
+                  <p className={styles.levelHeadline}>{l.headline}</p>
+                  <p className="muted">{l.body}</p>
+                  {l.perk && (
+                    <p className={styles.perk}>
+                      <strong>{l.perkTitle}.</strong> {l.perk}
+                    </p>
+                  )}
+                  <p className={styles.adds}>{l.adds ?? 'Where every level starts'}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -62,9 +103,9 @@ export default function Challenge() {
         </section>
       )}
 
-      <section className="section" aria-labelledby="challenge-includes-title">
+      <section className={`section ${styles.ruled}`} aria-labelledby="challenge-includes-title">
         <div className="container">
-          <SectionHeader eyebrow="What you get" id="challenge-includes-title" title="Six weeks. Everything you need." />
+          <SectionHeader eyebrow="Every level" id="challenge-includes-title" title="Six weeks. Everything you need." />
           <ul role="list" className={styles.includes}>
             {challenge.includes.map((item, i) => (
               <li key={item.title} className={styles.include} data-reveal style={delay(i)}>

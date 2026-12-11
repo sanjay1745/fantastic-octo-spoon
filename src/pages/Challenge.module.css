@@ -98,3 +98,69 @@
 /* After sign-up, the thank-you message replaces the card heading. */
 .card:has([role='status']) .cardTitle,
 .card:has([role='status']) .cardLead { display: none; }
+
+/* Key dates in the hero */
+.dates { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.dates > div {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: rgb(10 10 10 / 0.5);
+}
+.dates dt { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-dim); }
+.dates dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+/* Levels: highest first, stacked */
+.levels { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+.level {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.level[data-top] {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    var(--color-silver-gradient) border-box;
+}
+.levelHead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.levelName {
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  line-height: 1;
+}
+.badge {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-silver);
+}
+.levelBody { display: grid; gap: var(--space-2); align-content: start; }
+.levelHeadline { font-weight: 600; font-size: 1.0625rem; }
+.perk {
+  margin-top: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-red);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.04);
+}
+.perk strong { color: var(--color-text); }
+.adds { font-size: var(--text-sm); color: var(--color-text-dim); }
+
+@media (min-width: 800px) {
+  .level { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6); }
+  .levelHead { flex-direction: column; align-items: flex-start; }
+}

@@ -16,11 +16,8 @@
 
 .inner {
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
   padding: 0.45rem 1rem;
   border: 1px solid var(--color-line);
@@ -46,6 +43,21 @@
   border-color: rgb(255 255 255 / 0.2);
 }
 
+/* Messages share one cell; the active one shows */
+.message {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) ease, visibility 0s linear var(--dur-base);
+}
+.message[data-active] { opacity: 1; visibility: visible; transition-delay: 0s; }
+
 .dot {
   width: 0.45rem;
   height: 0.45rem;
@@ -64,8 +76,8 @@
   text-underline-offset: 3px;
   white-space: nowrap;
 }
-.inner:hover .cta { color: var(--color-silver); }
-.inner:hover .text { color: var(--color-silver); }
+.message:hover .cta { color: var(--color-silver); }
+.message:hover .text { color: var(--color-silver); }
 
 @media (max-width: 479px) {
   .inner { border-radius: var(--radius-md); font-size: 0.75rem; }
@@ -73,7 +85,7 @@
   /* The nav right below already has Join Now; the strip itself is the link */
   .ctaLabel, .long { display: none; }
   .short { display: inline; }
-  .inner { flex-wrap: nowrap; }
+  .message { flex-wrap: nowrap; }
   .cta { text-decoration: none; }
 }
 
@@ -85,4 +97,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .strip { transition: none; }
+  .message { transition: none; }
 }
