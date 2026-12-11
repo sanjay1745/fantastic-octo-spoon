@@ -7,8 +7,6 @@ export interface ChallengeLevel {
   /** One line under the name in the comparison table */
   headline: string
   badge?: string
-  /** Highlighted offer on this level only (footnoted with *) */
-  perk?: string
 }
 
 /** A row in the level comparison: included in `from` and every level above it */
@@ -64,7 +62,7 @@ export const challenge = {
     { id: 'jeremy', name: 'One-on-One with Jeremy', headline: `Coached by ${site.founder.name}` },
     { id: 'elite', name: 'Elite', headline: 'Video form checks' },
     { id: 'ascend', name: 'Ascend', headline: 'Weekly 1:1 coach check-ins', badge: 'Most popular' },
-    { id: 'discipline', name: 'Discipline', headline: 'Personalized training + mobility', perk: 'First 50: free 6-week gym access*' },
+    { id: 'discipline', name: 'Discipline', headline: 'Personalized training + mobility' },
     { id: 'foundation', name: 'Foundation', headline: 'The complete 42-day challenge' },
   ] as ChallengeLevel[],
   /** Comparison rows, from what every level gets to what only the top level gets */
@@ -77,11 +75,16 @@ export const challenge = {
     { label: 'Expert trainer videos', from: 'discipline' },
     { label: 'Weekly 1:1 coach check-ins', from: 'ascend' },
     { label: 'Video form checks', from: 'elite' },
-    { label: `One-on-one coaching with ${site.founder.name}`, from: 'jeremy' },
+    { label: `Weekly one-on-one call with ${site.founder.name.split(' ')[0]}`, from: 'jeremy' },
+    { label: `Direct access to DM ${site.founder.name.split(' ')[0]} in Mighty`, from: 'jeremy' },
   ] as ChallengeFeature[],
-  /** Discipline launch offer. Shown under the form heading, with the footnote at the bottom of the page. */
+  /** Launch offer for Discipline and above. Shown under the form heading, with the footnote at the bottom of the page. */
   membershipOffer: {
-    callout: `The first 50 Discipline members get free 6-week access to ${site.name}.*`,
+    /** Lowest level that qualifies; every level above it does too */
+    from: 'discipline',
+    /** Tag on each qualifying level in the comparison */
+    tag: 'First 50: free 6-week gym access*',
+    callout: `The first 50 members at the Discipline level and above get free 6-week access to ${site.name}.*`,
     footnote: `*The free 6-week membership is only available to new members.`,
   },
   /** Hero background: members and coaches on the Stoik Gym floor */

@@ -12,6 +12,7 @@ const delay = (i: number) => ({ ['--reveal-delay' as string]: `${i * 80}ms` })
 /** Waitlist landing page for the 42-Day Stoik Transformation Challenge: the offer and the form, the film, what's included, the community. */
 export default function Challenge() {
   const { film, logo, levels, membershipOffer } = challenge
+  const offerUpTo = levels.findIndex((l) => l.id === membershipOffer.from)
   return (
     <>
       <section className={styles.hero} aria-labelledby="challenge-title">
@@ -71,7 +72,7 @@ export default function Challenge() {
                       {l.badge && <span className={styles.badge}>{l.badge}</span>}
                       <span className={styles.levelName}>{l.name}</span>
                       <span className={styles.levelHeadline}>{l.headline}</span>
-                      {l.perk && <span className={styles.perk}>{l.perk}</span>}
+                      {i <= offerUpTo && <span className={styles.perk}>{membershipOffer.tag}</span>}
                     </th>
                   ))}
                 </tr>
