@@ -96,10 +96,10 @@ export const challenge = {
   /** Coaching photos from the gym floor */
   gallery: [
     photo('challenge-hands-on', 'A Team Stoik coach guides a member through a dumbbell row on a bench', '45% 50%'),
-    photo('challenge-talk', 'A coach talks a member through her goals on the gym floor', '50% 55%'),
-    photo('challenge-cue', 'A coach cues a member on a squat machine', '45% 45%'),
     photo('challenge-stretch', 'Coaches stretch members on the floor after a session', '50% 60%'),
     photo('challenge-pulldown', 'Two coaches watch a member on a cable pulldown', '50% 45%'),
+    photo('challenge-talk', 'A coach talks a member through her goals on the gym floor', '50% 55%'),
+    photo('challenge-cue', 'A coach cues a member on a squat machine', '45% 45%'),
     photo('challenge-pushups', 'Members do push-ups as the group cheers them on', '50% 60%'),
   ],
 }
