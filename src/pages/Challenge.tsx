@@ -121,7 +121,7 @@ export default function Challenge() {
       {film.src && (
         <section className={`section ${styles.ruled}`} aria-labelledby="challenge-film-title">
           <div className="container">
-            <SectionHeader eyebrow="The film" id="challenge-film-title" title="Missing pieces. Found." lead="Why people stall, and how 42 days of coaching, nutrition and accountability change it." />
+            <SectionHeader eyebrow="What it is" id="challenge-film-title" title="Missing pieces. Found." lead="Why people stall, and how 42 days of coaching, nutrition and accountability change it." />
             <figure className={styles.film} data-reveal>
               {/* Plays only when tapped (with sound); captions are burned into the video */}
               <video
