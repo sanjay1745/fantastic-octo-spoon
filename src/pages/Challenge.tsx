@@ -72,8 +72,16 @@ export default function Challenge() {
                       {l.badge && <span className={styles.badge}>{l.badge}</span>}
                       <span className={styles.levelName}>{l.name}</span>
                       <span className={styles.levelHeadline}>{l.headline}</span>
-                      {i <= offerUpTo && <span className={styles.perk}>{membershipOffer.tag}</span>}
                     </th>
+                  ))}
+                </tr>
+                {/* Offer tags get their own row so they line up across levels */}
+                <tr className={styles.perkRow}>
+                  <td className={styles.corner} />
+                  {levels.map((l, i) => (
+                    <td key={l.id} className={styles.cell} data-top={i === 0 ? '' : undefined}>
+                      {i <= offerUpTo && <span className={styles.perk}>{membershipOffer.tag}</span>}
+                    </td>
                   ))}
                 </tr>
               </thead>
