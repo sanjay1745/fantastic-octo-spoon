@@ -1,7 +1,6 @@
 import Button from '../components/Button'
 import Media from '../components/Media'
 import SectionHeader, { Eyebrow } from '../components/SectionHeader'
-import WaitlistForm from '../components/WaitlistForm'
 import { challenge } from '../data/challenge'
 import { primaryLocation, telHref } from '../data/locations'
 import { asset } from '../lib/url'
@@ -9,7 +8,7 @@ import styles from './Challenge.module.css'
 
 const delay = (i: number) => ({ ['--reveal-delay' as string]: `${i * 80}ms` })
 
-/** Waitlist landing page for the 42-Day Stoik Transformation Challenge: the offer and the form, the levels, the film, the community. */
+/** Landing page for the 42-Day Stoik Transformation Challenge: the offer, the levels, the film, the community. Registration is on stoikchallenge.com. */
 export default function Challenge() {
   const { film, logo, levels, membershipOffer } = challenge
   const offerUpTo = levels.findIndex((l) => l.id === membershipOffer.from)
@@ -20,19 +19,19 @@ export default function Challenge() {
         <div className={styles.overlay} aria-hidden="true" />
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.copy} data-reveal>
-            <Eyebrow>Next round · Starts {challenge.starts.label}</Eyebrow>
+            <Eyebrow>Registration open · Starts {challenge.starts.short}</Eyebrow>
             {/* The official challenge logo is the page title; its alt text carries the name */}
             <h1 id="challenge-title" className={styles.logoTitle}>
               <img src={asset(logo.src)} width={logo.width} height={logo.height} alt={challenge.name} fetchPriority="high" />
             </h1>
             <dl className={styles.dates}>
-              <div>
-                <dt>Registration opens</dt>
-                <dd>{challenge.registrationOpens.label}</dd>
+              <div className={styles.dateOpen}>
+                <dt>Registration</dt>
+                <dd>Open now</dd>
               </div>
-              <div className={styles.dateEarly}>
-                <dt>Waitlist members</dt>
-                <dd>Register early</dd>
+              <div>
+                <dt>Registration closes</dt>
+                <dd>{challenge.registrationCloses.label}</dd>
               </div>
               <div>
                 <dt>Challenge begins</dt>
@@ -47,13 +46,15 @@ export default function Challenge() {
             </ul>
           </div>
 
-          <div id="waitlist" className={styles.card}>
-            <h2 className={styles.cardTitle}>Be first in line.</h2>
+          <div className={styles.card}>
+            <h2 className={styles.cardTitle}>Registration is open.</h2>
             <p className={styles.cardLead}>
-              Registration opens {challenge.registrationOpens.label}. <strong>Waitlist members get the link a few hours early.</strong>
+              Register by <strong>{challenge.registrationCloses.label}</strong>. Kickoff call is {challenge.kickoff.label}; day one is {challenge.starts.label}.
             </p>
             <p className={styles.offer}>{membershipOffer.callout}</p>
-            <WaitlistForm />
+            <Button href={challenge.url} variant="light" size="lg" arrow className={styles.cardCta}>
+              Register now
+            </Button>
           </div>
         </div>
       </section>
@@ -123,10 +124,10 @@ export default function Challenge() {
           </p>
           <div className={styles.earlyCta}>
             <p>
-              <strong>The first {membershipOffer.spots} spots go fast.</strong> {challenge.earlyAccess.line}
+              <strong>The first {membershipOffer.spots} spots go fast.</strong> Registration closes {challenge.registrationCloses.label}.
             </p>
-            <Button href="#waitlist" variant="light" arrow>
-              Get early access
+            <Button href={challenge.url} variant="light" arrow>
+              Register now
             </Button>
           </div>
         </div>
@@ -165,8 +166,8 @@ export default function Challenge() {
             ))}
           </div>
           <div className={styles.closing}>
-            <Button href="#waitlist" variant="light" size="lg" arrow>
-              Join the waitlist for early access
+            <Button href={challenge.url} variant="light" size="lg" arrow>
+              Register for the challenge
             </Button>
             <p className={styles.questions}>
               Questions? Call <a href={telHref(primaryLocation.phone)}>{primaryLocation.phone}</a>.

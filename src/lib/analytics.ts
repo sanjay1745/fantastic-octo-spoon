@@ -10,6 +10,7 @@
  *
  * Browser only: call `initAnalytics()` from an effect.
  */
+import { challenge } from '../data/challenge'
 import { locations } from '../data/locations'
 import { site } from '../data/site'
 
@@ -27,10 +28,10 @@ let started = false
 const optedOut = () => (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
 
 /**
- * Events that count as a Google Ads "Website lead" conversion. For tours, joins and consultations the sign-up happens
- * off-site, so the click is the conversion; `waitlist_signup` is a completed form on this site (/challenge).
+ * Events that count as a Google Ads "Website lead" conversion. For tours, joins, consultations and challenge
+ * registration the sign-up happens off-site, so the click is the conversion.
  */
-const LEAD_EVENTS = new Set(['tour_click', 'join_click', 'consult_click', 'waitlist_signup'])
+const LEAD_EVENTS = new Set(['tour_click', 'join_click', 'consult_click', 'challenge_register_click'])
 
 /** Send a named event (no-op until analytics is configured). Lead clicks also report a Google Ads conversion. */
 export function track(event: string, params: Params = {}) {
@@ -62,6 +63,7 @@ function classify(href: string): string | null {
   if (same(href, site.tourUrl)) return 'tour_click'
   if (same(href, site.consultUrl)) return 'consult_click'
   if (locations.some((l) => same(href, l.joinUrl))) return 'join_click'
+  if (same(href, challenge.url)) return 'challenge_register_click'
   if (locations.some((l) => l.passes.some((p) => same(href, p.buyUrl)))) return 'punch_card_click'
   if (href.startsWith(site.shopUrl)) return 'shop_click'
   if (href.startsWith('tel:')) return 'phone_click'

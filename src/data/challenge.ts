@@ -28,29 +28,21 @@ const photo = (slot: string, alt: string, focus?: string): ImageSlot => ({
 })
 
 /**
- * 42-Day Stoik Transformation Challenge: waitlist page (/challenge).
- * Program details come from stoikchallenge.com. No prices here (they're on stoikchallenge.com at registration);
- * the waitlist is how people hear first when registration opens. Sign-ups post to GoHighLevel (see `waitlistWebhookUrl`).
+ * 42-Day Stoik Transformation Challenge page (/challenge).
+ * Program details come from stoikchallenge.com. No prices here (they're on stoikchallenge.com at registration).
+ * Registration is open: every register button links straight to stoikchallenge.com (`url`).
  */
 export const challenge = {
   name: '42-Day Stoik Transformation Challenge',
   shortName: 'Transformation Challenge',
-  /** Full program site (registration and checkout) */
+  /** Full program site (registration and checkout). Every register button on this site links here. */
   url: 'https://stoikchallenge.com/',
-  /** Next round's registration opening (Pacific time). Drives the announcement in the strip above the nav (strip.ts). */
-  registrationOpens: { at: '2026-12-13T12:00:00-08:00', label: 'December 13 at 12 PM PST', short: 'Dec 13, 12 PM PST' },
-  /** The waitlist incentive: the registration link goes to waitlist members a few hours before it opens to everyone (sent by the GHL workflow) */
-  earlyAccess: {
-    line: 'Waitlist members get the registration link a few hours before it opens to everyone.',
-  },
+  /** Registration deadline (Pacific time). The strip announcement above the nav (strip.ts) hides after it. */
+  registrationCloses: { at: '2027-01-07T00:00:00-08:00', label: 'Wednesday, January 6' },
+  /** Kickoff call, the day before the first challenge day */
+  kickoff: { label: 'Sunday, January 10 at 3 PM PST' },
   /** First day of the next round */
-  starts: { at: '2027-01-11', label: 'January 11' },
-  /**
-   * GoHighLevel inbound webhook (Automation → Workflows → trigger "Inbound Webhook").
-   * The workflow creates/updates the contact, tags it and sends the confirmations.
-   * Workflow "Challenge waitlist" in the Stoik Gym sub-account. While null, the form shows an error instead of submitting.
-   */
-  waitlistWebhookUrl: 'https://services.leadconnectorhq.com/hooks/5z0ify1F4eFFD2I2UOeB/webhook-trigger/36021990-7081-40c8-bc1c-0eeecf48d5e9' as string | null,
+  starts: { at: '2027-01-11', label: 'Monday, January 11', short: 'January 11' },
   lead: '42 days of personalized training, nutrition, coaching and accountability, built to help you lose body fat, gain muscle and build the consistency to make it last.',
   pillars: ['Train', 'Fuel', 'Recover', 'Connect', 'Grow'],
   /**
@@ -75,7 +67,7 @@ export const challenge = {
     { label: 'Weekly 1:1 coach check-ins', from: 'ascend' },
     { label: 'Video form checks', from: 'elite' },
   ] as ChallengeFeature[],
-  /** Launch offer for Discipline and above. Shown under the form heading, with the footnote at the bottom of the page. */
+  /** Launch offer for Discipline and above. Shown in the hero's register card, with the footnote at the bottom of the page. */
   membershipOffer: {
     spots: OFFER_SPOTS,
     /** Lowest level that qualifies; every level above it does too */
@@ -107,15 +99,4 @@ export const challenge = {
     photo('challenge-cue', 'A coach cues a member on a squat machine', '45% 45%'),
     photo('challenge-pushups', 'Members do push-ups as the group cheers them on', '50% 60%'),
   ],
-}
-
-/** Consent wording. The form shows these exact strings and sends them with each sign-up as the consent record. */
-export const consent = {
-  /** Shown above the submit button; joining the waitlist means agreeing to emails about it */
-  email: `By joining, you agree to receive emails from ${site.name} about the ${challenge.shortName} and related offers. Unsubscribe anytime.`,
-  /** Optional, unchecked by default (TCPA / CTIA). Not a condition of purchase. */
-  sms: `Yes, text me. I agree to receive recurring automated marketing and informational text messages from ${site.name} about the ${challenge.shortName} and related offers at the number above. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.`,
-  /** California notice at collection (CCPA) */
-  notice: `We collect your name, phone number and email to run the waitlist and contact you about the challenge. We do not sell your information or share your mobile number for others' marketing.`,
-  privacyHref: '/privacy#privacy-sms',
 }

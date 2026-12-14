@@ -71,9 +71,6 @@
   .copy { padding-top: var(--space-6); }
 }
 
-/* After sign-up, the thank-you message replaces the card heading. */
-.card:has([role='status']) .cardTitle,
-.card:has([role='status']) .cardLead { display: none; }
 
 /* Key dates in the hero */
 .dates { display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -176,7 +173,7 @@
   .levelName { font-size: 1.2rem; }
 }
 
-/* Offer under the form heading */
+/* Offer in the register card */
 .offer {
   margin: calc(-1 * var(--space-2)) 0 var(--space-5);
   padding: var(--space-3) var(--space-4);
@@ -186,12 +183,12 @@
   font-size: var(--text-sm);
   font-weight: 600;
 }
-.card:has([role='status']) .offer { display: none; }
 
 .footnote { font-size: var(--text-sm); color: var(--color-text-dim); }
 
-/* Waitlist early access: highlighted date chip and the prompt after the level comparison */
-.dates > .dateEarly { border-color: rgb(225 37 27 / 0.6); }
+/* Registration: highlighted date chip, the card button and the prompt after the level comparison */
+.dates > .dateOpen { border-color: rgb(225 37 27 / 0.6); }
+.cardCta { width: 100%; justify-content: center; }
 .earlyCta {
   display: flex;
   flex-wrap: wrap;
